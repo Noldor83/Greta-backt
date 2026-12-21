@@ -18,7 +18,49 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.bake{margin:0 0 18px;min-height:52px;font-size:18px}
+.doc{margin-top:18px}
+.lx{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--acc);cursor:help}
+.sheet{position:fixed;inset:0;z-index:40;background:#4a2c2259;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sheet[hidden]{display:none}
+.sheet-card{width:min(100%,560px);background:#fff;border-radius:22px;padding:20px 20px 16px;box-shadow:0 20px 60px #4a2c2240;max-height:85vh;overflow:auto}
+.sheet-card h3{font-size:24px;font-weight:300;color:var(--acc2);margin:0 0 8px}
+.sheet-card p,.sheet-card li{font-size:17px}
+.sheet-card .small{font-size:14px;color:var(--soft);margin:14px 0 4px}
+.sheet-card ul{margin:0;padding-left:20px}
+.sheet-x{width:100%;margin-top:16px}
+.doclist{display:grid;gap:8px;margin-top:10px}
+.doclist button{min-height:48px;text-align:left;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fffaf7;color:var(--ink);font-size:16px}
+.bakem{position:fixed;inset:0;z-index:30;background:#fffaf6;display:flex;flex-direction:column}
+.bakem[hidden]{display:none}
+.bk-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bk-close{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--acc2);flex:none}
+.bk-n{flex:1;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-pos{font-size:15px;color:var(--acc2);flex:none}
+.bk-bar{height:6px;background:var(--rose)}.bk-bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.bk-timers{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 0}
+.bk-timers[hidden]{display:none}
+.bk-tm{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#e2f6ee;color:#1f6e51}
+.bk-tm span{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.bk-tm small{font-size:13px}
+.bk-tm button{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#fff;color:#1f6e51}
+.bk-tm.ring{background:var(--acc);color:#fff;animation:ring 1s infinite}
+.bk-tm.ring button{color:var(--acc2)}
+@keyframes ring{50%{transform:scale(1.04)}}
+.bk-main{flex:1;overflow:auto;padding:22px 20px}
+.bk-step{font-size:clamp(22px,5.5vw,30px);line-height:1.45;margin:0 0 20px;max-width:34ch}
+.bk-extra .btn{margin:0 8px 8px 0}
+.bk-done{color:var(--soft)}
+.bk-z{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.bk-z label{display:flex;gap:12px;align-items:center;min-height:48px;font-size:18px}
+.bk-z input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+.bk-z input:checked+span{text-decoration:line-through;color:var(--soft)}
+.bk-nav{display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.bk-nav .btn{flex:1;min-height:60px;font-size:19px}
+</style>
 </head>
+
 <body>
 
 <style>
@@ -332,9 +374,9 @@ let st={lv:'alle',kat:'alle',sk:'alle',cur:null,ticks:{}};
 const chips=(el,key)=>{el.innerHTML=['alle',...KAT].map(k=>`<button data-k="${esc(k)}" aria-pressed="${st[key]===k}">${k==='alle'?'Alle Kategorien':esc(k)}</button>`).join('')};
 $('e-k').innerHTML=KAT.map(k=>`<option>${esc(k)}</option>`).join('');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const parts=(r,head)=>{const t=st.ticks[r.id]||[];return `${head?`<span class="tag t-${r.l}">${cap(r.l)}</span><span class="tag k">${esc(r.kat)}</span>${r.nb?'<span class="tag nb">Ohne Backen</span>':''}<h2>${esc(r.n)}</h2>`:''}<p class="meta">${head?'':esc(r.kat)+' · '}${esc(r.m)}</p>${r.by?`<p class="by">Rezept von ${esc(r.by)}</p>`:''}
+const parts=(r,head)=>{const t=st.ticks[r.id]||[];return `${head?`<span class="tag t-${r.l}">${cap(r.l)}</span><span class="tag k">${esc(r.kat)}</span>${r.nb?'<span class="tag nb">Ohne Backen</span>':''}<h2>${esc(r.n)}</h2>`:''}<p class="meta">${head?'':esc(r.kat)+' · '}${esc(r.m)}</p><button type="button" class="btn bake" data-bake="${esc(r.id)}">Jetzt backen</button>${r.by?`<p class="by">Rezept von ${esc(r.by)}</p>`:''}
   <h3>Einkaufsliste</h3><ul class="shop" data-i="${esc(r.id)}">${r.z.map((z,j)=>`<li><label><input type="checkbox" data-j="${j}"${t[j]?' checked':''}><span>${esc(z)}</span></label></li>`).join('')}</ul>
-  <h3>So geht's</h3><ol class="st">${r.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>${commBox(r)}${r.m_&&me&&(r.uid===me.uid||me.admin)?`<button class="del" data-del="${esc(r.id)}">Rezept löschen</button>`:''}`};
+  <h3>So geht's</h3><ol class="st">${r.w.map(w=>`<li>${lx(esc(w))}</li>`).join('')}</ol><button type="button" class="btn ghost doc" data-doc>Etwas ist schiefgegangen?</button>${commBox(r)}${r.m_&&me&&(r.uid===me.uid||me.admin)?`<button class="del" data-del="${esc(r.id)}">Rezept löschen</button>`:''}`};
 const snap=()=>window.claude?.hot?.snapshot?.(()=>st);
 
 function show(id,anim){
@@ -476,6 +518,94 @@ function initCommunity(){
   try{if(!window.firebase)throw 0;firebase.initializeApp(FBC);auth=firebase.auth();fs=firebase.firestore()}catch{note.textContent='Anmelden geht gerade nicht. Prüf die Internetverbindung.';return}
   auth.onAuthStateChanged(u=>{if(!u){if(me)logout();return}if(registering||me)return;bootUser(u).catch(()=>{note.textContent='Laden fehlgeschlagen.'})});
 }
+/* --- Lernhilfen: Back-Lexikon, Back-Modus mit Timer, Fehler-Doktor --- */
+const LEX=[
+ {k:'unterheben',re:'unterheben|unterhebe|untergehoben|heb\\w* [^.]{0,30}unter',t:'Unterheben',d:'Vorsichtig mit einem Teigschaber von unten nach oben falten, statt zu rühren. Schüssel dabei langsam drehen. So bleibt die Luft im Teig und der Kuchen wird locker.'},
+ {k:'schaumig',re:'schaumig',t:'Schaumig schlagen',d:'Mit dem Handrührgerät so lange schlagen, bis die Masse heller, cremig und luftig ist. Das dauert meist 3–5 Minuten, ruhig länger als gedacht.'},
+ {k:'cremig',re:'cremig rühren|cremig r\\u00fchren',t:'Cremig rühren',d:'Butter und Zucker so lange rühren, bis eine helle, weiche Creme entsteht und man den Zucker kaum noch knirschen hört. Meist 3–5 Minuten.'},
+ {k:'steif',re:'steif schlagen|steif geschlagen|(?<![A-Za-zÄÖÜäöüß])steif(?![a-zäöüß])',t:'Steif schlagen',d:'Sahne oder Eiweiß so lange schlagen, bis die Masse fest ist. Ziehst du die Rührstäbe heraus, bleiben kleine Spitzen stehen. Bei Sahne nicht zu lange schlagen, sonst wird sie zu Butter.'},
+ {k:'wasserbad',re:'Wasserbad',t:'Wasserbad',d:'Eine Schüssel über einen Topf mit leicht köchelndem Wasser setzen. Die Schüssel darf das Wasser nicht berühren. So schmilzt Schokolade langsam, ohne anzubrennen. Kein Wasser in die Schokolade bekommen.'},
+ {k:'staebchen',re:'Stäbchenprobe|St\\u00e4bchenprobe',t:'Stäbchenprobe',d:'Einen Holzspieß in die dickste Stelle vom Kuchen stecken und wieder herausziehen. Klebt kein feuchter Teig mehr dran, ist der Kuchen fertig. Sonst noch 5 Minuten backen und nochmal testen.'},
+ {k:'trennen',re:'Eier trennen|Eier einzeln',t:'Eier trennen / einzeln',d:'Trennen: Ei über einer Schüssel aufschlagen, das Eigelb zwischen den Schalenhälften hin und her geben, das Eiweiß läuft in die Schüssel. Einzeln unterrühren heißt: ein Ei dazu, kurz rühren, erst dann das nächste.'},
+ {k:'lauwarm',re:'lauwarm',t:'Lauwarm',d:'Ungefähr so warm wie deine Haut, also angenehm warm, aber nicht heiß. Finger-Test: Fühlt es sich weder kalt noch heiß an, passt es. Zu heiße Milch macht Hefe kaputt.'},
+ {k:'zimmer',re:'Zimmertemperatur',t:'Zimmertemperatur',d:'Zutaten wie Butter, Eier oder Quark etwa 1 Stunde vorher aus dem Kühlschrank holen. Dann verbinden sie sich besser und der Teig gerinnt nicht.'},
+ {k:'vorheizen',re:'vorheizen',t:'Vorheizen',d:'Den Ofen schon vorher auf die Temperatur bringen, bevor der Kuchen hineinkommt. Das dauert ca. 10–15 Minuten. Viele Öfen zeigen mit einem Lämpchen oder Ton an, wenn sie heiß sind.'},
+ {k:'fett',re:'einfetten|ausstreuen',t:'Einfetten und ausstreuen',d:'Die Form mit einem Stück Butter oder Pinsel überall dünn einreiben, auch in die Ecken. Ausstreuen: etwas Mehl oder Grieß hineingeben, Form drehen und klopfen, bis alles bedeckt ist. Den Rest ausklopfen. Dann klebt nichts fest.'},
+ {k:'prise',re:'Prise',t:'Prise',d:'So viel, wie zwischen Daumen und Zeigefinger passt. Bei Salz ist das wirklich nur ganz wenig.'},
+ {k:'stuerzen',re:'stürzen|st\\u00fcrzen|stürze',t:'Stürzen',d:'Die Form umdrehen, sodass der Kuchen auf ein Gitter oder einen Teller fällt. Vorher 10 Minuten abkühlen lassen und den Rand mit einem Messer lösen. Topflappen nehmen!'},
+ {k:'gehen',re:'gehen lassen',t:'Gehen lassen',d:'Hefeteig zugedeckt an einen warmen Ort stellen, zum Beispiel neben die Heizung. Die Hefe arbeitet und der Teig wird größer, meist doppelt so groß. Kalt geht es langsamer.'},
+ {k:'kneten',re:'Knethaken|kneten',t:'Kneten',d:'Den Teig kräftig durcharbeiten, mit den Knethaken vom Handrührgerät oder mit den Händen. Fertig ist er, wenn er glatt ist und nicht mehr an der Schüssel klebt.'},
+ {k:'sieben',re:'sieben|darübersieben|Sieb',t:'Sieben',d:'Mehl oder Puderzucker durch ein feines Sieb in die Schüssel geben. So gibt es keine Klümpchen und der Teig wird lockerer.'},
+ {k:'koecheln',re:'köcheln|k\\u00f6cheln|aufkochen',t:'Aufkochen und köcheln',d:'Aufkochen: erhitzen, bis es einmal richtig sprudelt. Köcheln: Hitze kleiner stellen, sodass nur noch kleine Bläschen aufsteigen. Dabei rühren, sonst brennt es an.'},
+ {k:'glatt',re:'glatt rühren|glatt r\\u00fchren|glatt streichen',t:'Glatt rühren / streichen',d:'Glatt rühren: so lange rühren, bis keine Klümpchen mehr da sind. Glatt streichen: die Oberfläche mit einem Löffel oder Teigschaber eben machen.'},
+ {k:'schaber',re:'Teigschaber',t:'Teigschaber',d:'Ein flacher, biegsamer Spatel aus Gummi oder Silikon. Damit kratzt du die Schüssel aus und hebst Zutaten vorsichtig unter.'},
+ {k:'spritz',re:'Spritzbeutel',t:'Spritzbeutel',d:'Ein Beutel mit Tülle vorne. Füll ihn nur halb, dreh oben zu und drück von oben gleichmäßig. Tipp: Beutel zum Befüllen in ein hohes Glas stellen.'},
+ {k:'umluft',re:'Ober-/Unterhitze|Umluft',t:'Ober-/Unterhitze und Umluft',d:'Ober-/Unterhitze: Die Hitze kommt von oben und unten, das Symbol sind zwei Striche. Umluft: Ein Ventilator verteilt die Hitze, das Symbol ist ein Propeller. Bei Umluft immer 20 °C weniger einstellen.'},
+ {k:'gelatine',re:'Gelatine|Götterspeise|Agar',t:'Gelatine und Agar-Agar',d:'Damit wird eine Creme fest. Wichtig: genau nach Packung auflösen und erst etwas Creme in die warme Gelatine rühren, dann alles zusammen. Sonst gibt es Klümpchen.'}
+];
+const LXRE=new RegExp('('+LEX.map(x=>x.re).join('|')+')','i');
+const lxOf=w=>LEX.find(x=>new RegExp('^(?:'+x.re+')$','i').test(w));
+function lx(htmlText){const used=new Set();return htmlText.replace(new RegExp(LXRE.source,'gi'),m=>{const e=lxOf(m);if(!e||used.has(e.k))return m;used.add(e.k);return `<button type="button" class="lx" data-lx="${e.k}">${m}</button>`})}
+
+/* Fehler-Doktor */
+const DOC=[
+ {t:'Kuchen ist zusammengefallen',u:['Ofentür in den ersten 20 Minuten geöffnet','Noch nicht fertig gebacken, innen zu weich','Zu viel Backpulver oder Teig zu lange gerührt','Eischnee beim Unterheben zerrührt'],n:'Ofentür am Anfang zulassen, immer die Stäbchenprobe machen und Backpulver genau abmessen.'},
+ {t:'Zu trocken',u:['Zu lange gebacken','Zu viel Mehl, geschätzt statt gewogen','Ofen heizt stärker als angezeigt','Offen gelagert'],n:'5–10 Minuten vor Ende schon die Stäbchenprobe machen, Mehl immer abwiegen und den Kuchen abgedeckt aufbewahren.'},
+ {t:'Innen noch roh oder klitschig',u:['Zu kurz gebacken','Ofen war nicht vorgeheizt','Form zu klein, der Teig war zu hoch','Zutaten zu kalt'],n:'Ofen vorheizen, die Form aus dem Rezept nehmen und länger backen. Wird er außen zu dunkel, Alufolie drauflegen.'},
+ {t:'Außen zu dunkel',u:['Temperatur zu hoch','Bei Umluft nicht 20 °C weniger eingestellt','Kuchen zu weit oben im Ofen'],n:'Mittlere Schiene nehmen, bei Umluft 20 °C abziehen und den Kuchen gegen Ende mit Alufolie abdecken.'},
+ {t:'Klebt in der Form',u:['Form nicht überall eingefettet','Zu früh oder zu spät gestürzt'],n:'Form gründlich einfetten und ausstreuen, nach dem Backen ca. 10 Minuten warten, Rand lösen, dann stürzen.'},
+ {t:'Kekse sind zerlaufen',u:['Butter zu weich oder Teig zu warm','Zu wenig Abstand auf dem Blech','Teig auf ein noch heißes Blech gelegt'],n:'Teig 30 Minuten kalt stellen, mehr Abstand lassen und das Blech zwischendurch abkühlen lassen.'},
+ {t:'Hefeteig ist nicht aufgegangen',u:['Milch war zu heiß, die Hefe ist kaputt','Zu kalter Ort','Hefe abgelaufen','Zu wenig Zeit'],n:'Milch nur lauwarm, Teig an einen warmen Ort stellen und Geduld haben. Haltbarkeit der Hefe prüfen.'},
+ {t:'Sahne wird nicht steif',u:['Sahne war nicht kalt genug','Zu wenig Fett, unter 30 %','Zu kurz geschlagen'],n:'Sahne und Schüssel kalt nehmen, Schlagsahne mit mindestens 30 % Fett, Sahnesteif verwenden. Aufpassen: zu lange wird Butter.'},
+ {t:'Teig sieht geronnen oder grisselig aus',u:['Eier oder Butter waren zu kalt','Eier zu schnell hintereinander dazugegeben'],n:'Zutaten vorher auf Zimmertemperatur bringen. Kein Drama: Einfach weiterrühren und das Mehl dazugeben, meist wird es trotzdem gut.'},
+ {t:'Schokolade ist klumpig geworden',u:['Wasser ist hineingekommen','Zu heiß geschmolzen'],n:'Langsam und bei wenig Hitze schmelzen, kein Wasser hineinkommen lassen. Klumpige Schokolade lässt sich noch für Teig verwenden.'},
+ {t:'Risse in der Oberfläche',u:['Kuchen hat sich zu schnell abgekühlt','Ofen zu heiß'],n:'Käsekuchen im ausgeschalteten Ofen mit Türspalt abkühlen lassen. Kleine Risse sind aber normal und schmecken genauso gut.'}
+];
+
+/* Kleines Overlay (Lexikon, Fehler-Doktor) */
+const sheet=document.createElement('div');sheet.className='sheet';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
+sheet.innerHTML='<div class="sheet-card"><div class="sheet-body"></div><button type="button" class="btn sheet-x">Verstanden</button></div>';
+document.body.append(sheet);
+const openSheet=html=>{sheet.querySelector('.sheet-body').innerHTML=html;sheet.hidden=false;sheet.querySelector('.sheet-x').focus()};
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.sheet-x'))sheet.hidden=true;const p=e.target.closest('[data-docp]');if(p)showDoc(+p.dataset.docp)});
+function showLex(k){const e=LEX.find(x=>x.k===k);if(e)openSheet(`<h3>${esc(e.t)}</h3><p>${esc(e.d)}</p>`)}
+function docList(){openSheet(`<h3>Fehler-Doktor</h3><p>Was ist passiert? Tipp an, was passt.</p><div class="doclist">${DOC.map((d,i)=>`<button type="button" data-docp="${i}">${esc(d.t)}</button>`).join('')}</div><p class="small">Nicht dabei? Frag einen Erwachsenen oder schreib es in deine Notiz.</p>`)}
+function showDoc(i){const d=DOC[i];if(!d)return;openSheet(`<h3>${esc(d.t)}</h3><p class="small">Mögliche Gründe:</p><ul>${d.u.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small">Nächstes Mal:</p><p>${esc(d.n)}</p><button type="button" class="btn ghost" data-docback>Anderes Problem</button>`)}
+sheet.addEventListener('click',e=>{if(e.target.closest('[data-docback]'))docList()});
+
+/* Back-Modus */
+const bake=document.createElement('div');bake.className='bakem';bake.hidden=true;bake.setAttribute('role','dialog');bake.setAttribute('aria-modal','true');
+bake.innerHTML=`<div class="bk-top"><button type="button" class="bk-close">Schließen</button><span class="bk-n"></span><span class="bk-pos"></span></div><div class="bk-bar"><i></i></div><div class="bk-timers"></div><div class="bk-main"><p class="bk-step"></p><div class="bk-extra"></div></div><div class="bk-nav"><button type="button" class="btn ghost bk-prev">Zurück</button><button type="button" class="btn bk-next">Weiter</button></div>`;
+document.body.append(bake);
+let BK={r:null,i:0},TIMERS=[],tick=null,wake=null,actx=null;
+const fmt=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')};
+function stepTimes(t){const out=[];const re=/(\d+)\s*(?:[–-]\s*(\d+)\s*)?(Minuten|Min\.?|Stunden?)/gi;let m;while((m=re.exec(t))){const a=+m[1],unit=/^St/i.test(m[3])?60:1;if(a>0&&a*unit<=300)out.push({min:a*unit,lab:m[0]})}return out.slice(0,2)}
+function renderBake(){const r=BK.r,steps=['__z'].concat(r.w),n=steps.length,i=BK.i;
+  bake.querySelector('.bk-n').textContent=r.n;bake.querySelector('.bk-pos').textContent=i===0?'Vorbereiten':'Schritt '+i+' von '+(n-1);
+  bake.querySelector('.bk-bar i').style.width=(i/(n-1)*100)+'%';
+  const st=bake.querySelector('.bk-step'),ex=bake.querySelector('.bk-extra');
+  if(i===0){st.innerHTML='Leg alles bereit, bevor du anfängst. Hake ab, was du hast.';ex.innerHTML=`<ul class="bk-z">${r.z.map((z,j)=>`<li><label><input type="checkbox" ${((BK.z||{})[j])?'checked':''} data-bz="${j}"><span>${esc(z)}</span></label></li>`).join('')}</ul>`}
+  else{st.innerHTML=lx(esc(steps[i]));const ts=stepTimes(steps[i]);ex.innerHTML=ts.map(t=>`<button type="button" class="btn ghost bk-t" data-min="${t.min}">Timer ${t.min} Min. starten</button>`).join('')+(i===n-1?'<p class="bk-done">Fast geschafft! Wenn alles fertig ist, tipp auf „Fertig“.</p>':'')}
+  bake.querySelector('.bk-prev').disabled=i===0;bake.querySelector('.bk-next').textContent=i===n-1?'Fertig':'Weiter';paintTimers()}
+function paintTimers(){const box=bake.querySelector('.bk-timers'),now=Date.now();box.innerHTML=TIMERS.map((t,k)=>{const left=(t.end-now)/1000;return `<div class="bk-tm${left<=0?' ring':''}"><span>${left<=0?'Zeit um!':fmt(left)}</span><small>${esc(t.lab)}</small><button type="button" data-tstop="${k}">${left<=0?'OK':'Stopp'}</button></div>`}).join('');box.hidden=!TIMERS.length}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d+.3);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.3)})}catch{}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch{}}
+function runTick(){if(tick)return;tick=setInterval(()=>{const now=Date.now();TIMERS.forEach(t=>{if(!t.rang&&t.end<=now){t.rang=1;beep()}else if(t.rang&&t.rang<4&&now-t.end>t.rang*8000){t.rang++;beep()}});if(!bake.hidden)paintTimers();if(!TIMERS.length){clearInterval(tick);tick=null}},500)}
+async function keepAwake(on){try{if(on&&'wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}if(!on&&wake){await wake.release();wake=null}}catch{wake=null}}
+document.addEventListener('visibilitychange',()=>{if(!bake.hidden&&document.visibilityState==='visible')keepAwake(true)});
+function openBake(id){const r=byId(id);if(!r)return;BK={r,i:0,z:{}};bake.hidden=false;document.body.style.overflow='hidden';renderBake();keepAwake(true);try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}}
+function closeBake(){bake.hidden=true;document.body.style.overflow='';keepAwake(false)}
+bake.addEventListener('click',e=>{const b=e.target;
+  if(b.closest('.bk-close')){if(TIMERS.some(t=>t.end>Date.now())&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Timer läuft! Trotzdem?';return}TIMERS=[];closeBake();b.dataset.sure='';b.textContent='Schließen';return}
+  if(b.closest('.bk-prev')){if(BK.i>0){BK.i--;renderBake()}return}
+  if(b.closest('.bk-next')){if(BK.i<BK.r.w.length){BK.i++;renderBake()}else{closeBake();openSheet(`<h3>Geschafft!</h3><p>Lass den Kuchen erst abkühlen, bevor du ihn anschneidest.</p><p>Ist etwas nicht so geworden wie gedacht? Der Fehler-Doktor hilft dir herauszufinden, warum.</p><button type="button" class="btn ghost" data-docback>Zum Fehler-Doktor</button>`)}return}
+  const t=b.closest('.bk-t');if(t){const min=+t.dataset.min;TIMERS.push({end:Date.now()+min*60000,lab:'Schritt '+BK.i+': '+min+' Min.'});paintTimers();runTick();return}
+  const ts=b.closest('[data-tstop]');if(ts){TIMERS.splice(+ts.dataset.tstop,1);paintTimers();return}
+  const l=b.closest('.lx');if(l){showLex(l.dataset.lx)}});
+bake.addEventListener('change',e=>{const j=e.target.dataset.bz;if(j!=null)BK.z[j]=e.target.checked});
+addEventListener('keydown',e=>{if(bake.hidden)return;if(e.key==='ArrowRight')bake.querySelector('.bk-next').click();if(e.key==='ArrowLeft')bake.querySelector('.bk-prev').click();if(e.key==='Escape'&&sheet.hidden)bake.querySelector('.bk-close').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)sheet.hidden=true});
+document.addEventListener('click',e=>{const l=e.target.closest('.lx');if(l&&!bake.contains(l)){showLex(l.dataset.lx);return}const b=e.target.closest('[data-bake]');if(b){openBake(b.dataset.bake);return}if(e.target.closest('[data-doc]'))docList()});
+
 function start(d){if(d&&d.lv){st={lv:d.lv,kat:KAT.includes(d.kat)?d.kat:'alle',sk:KAT.includes(d.sk)?d.sk:'alle',cur:typeof d.cur==='string'?d.cur:null,ticks:d.ticks||{}};setLv(st.lv)}chips($('kat'),'kat');renderBook();if(st.cur)show(st.cur,false);view();initCommunity()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
