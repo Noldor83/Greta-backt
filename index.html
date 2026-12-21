@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greta backt!</title>
+<meta name="claude:search" content="Eine Backseite mit 15 Rezepten in drei Schwierigkeitsstufen. Man wählt Schwierigkeit und Kategorie wie Torte oder Blechkuchen und drückt auf einen großen Knopf, der zufällig ein Rezept zeigt, mit Bild, abhakbarer Einkaufsliste und nummerierten Schritten. Ein zweiter Reiter zeigt die ganze Rezeptsammlung, nach Schwierigkeit sortiert und aufklappbar. Helle Pastellgestaltung in Rosa, Pfirsich und Mint mit feiner Schrift, schräg gelegten Fotos und einem Muster aus Back-Symbolen, wie ein modernes Konditorei-Rezeptbuch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7f2;--deep:#fffdfb;--card:#fff;--ink:#4a2c22;--soft:#86665a;--acc:#e8678f;--acc2:#c4456e;--line:#f2d9cf;--warm:#c76a1f;--mint:#7fcfb0;--peach:#f9b98a;--rose:#ffe1ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22 fill=%22none%22 stroke=%22%23d9728f%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.13%22%3E %3Cg transform=%22translate%2820 22%29%22%3E%3Cpath d=%22M6 22h28l-4 24H10z%22/%3E%3Cpath d=%22M14 22v24M20 22v24M26 22v24%22/%3E%3Cpath d=%22M4 22c0-10 8-16 16-16s16 6 16 16%22/%3E%3Ccircle cx=%2220%22 cy=%224%22 r=%223%22/%3E%3C/g%3E %3Cg transform=%22translate%28150 18%29 rotate%2825 20 30%29%22%3E%3Cpath d=%22M20 60V34%22/%3E%3Cpath d=%22M20 34c-12-6-12-30 0-32 12 2 12 26 0 32z%22/%3E%3Cpath d=%22M20 34c-6-6-6-28 0-32M20 34c6-6 6-28 0-32%22/%3E%3C/g%3E %3Cg transform=%22translate%2895 100%29%22%3E%3Cpath d=%22M14 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z%22/%3E%3C/g%3E %3Cg transform=%22translate%28205 120%29%22%3E%3Cpath d=%22M16 28C2 18 0 8 8 4c4-2 8 0 8 4 0-4 4-6 8-4 8 4 6 14-8 24z%22/%3E%3C/g%3E %3Cg transform=%22translate%2818 150%29 rotate%28-20 40 10%29%22%3E%3Crect x=%2214%22 y=%222%22 width=%2252%22 height=%2216%22 rx=%228%22/%3E%3Cpath d=%22M14 10H2M66 10h12%22/%3E%3C/g%3E %3Cg transform=%22translate%28130 190%29%22%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%2217%22/%3E%3Ccircle cx=%2211%22 cy=%2212%22 r=%222%22/%3E%3Ccircle cx=%2223%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2220%22 cy=%2223%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2222%22 r=%221.5%22/%3E%3C/g%3E %3Cg transform=%22translate%28215 210%29%22%3E%3Cpath d=%22M2 2l6 6M8 2L2 8%22/%3E%3C/g%3E%3Cg transform=%22translate%2870 70%29%22%3E%3Ccircle cx=%223%22 cy=%223%22 r=%222%22/%3E%3C/g%3E%3Cg transform=%22translate%28240 70%29%22%3E%3Ccircle cx=%223%22 cy=%223%22 r=%222%22/%3E%3C/g%3E%3Cg transform=%22translate%2860 228%29%22%3E%3Cpath d=%22M2 2l6 6M8 2L2 8%22/%3E%3C/g%3E %3C/svg%3E") 0 0/260px 260px;color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;letter-spacing:.01em;overflow-x:clip}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:200;line-height:1.1;margin:0}
+b,strong{font-weight:500}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:#fffdfbee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:52px;padding:0 16px;color:var(--soft);text-decoration:none;font-weight:400;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+header{background:radial-gradient(70% 90% at 90% 0%,#ffd9c4 0,transparent 60%),radial-gradient(60% 80% at 0% 100%,#d6f3e8 0,transparent 60%),radial-gradient(50% 60% at 50% 50%,#ffe6ee 0,transparent 70%),#fffaf6;padding:30px 0 40px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:center}
+.fan{position:relative;height:170px;order:-1}
+.fan img{position:absolute;top:10px;width:130px;height:130px;object-fit:cover;border:6px solid #f4efe6;border-bottom-width:22px;border-radius:4px;box-shadow:0 12px 28px #4a2c2233;transition:transform .3s}
+.fan img:nth-child(1){left:calc(50% - 175px);transform:rotate(-12deg)}
+.fan img:nth-child(2){left:calc(50% - 65px);top:0;transform:rotate(3deg);z-index:2}
+.fan img:nth-child(3){left:calc(50% + 45px);transform:rotate(14deg)}
+.fan:hover img:nth-child(1){transform:rotate(-16deg) translateX(-8px)}.fan:hover img:nth-child(3){transform:rotate(18deg) translateX(8px)}
+.dots{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#e8678f 2.5px,transparent 2.5px) 12% 22%/100% 100% no-repeat,radial-gradient(circle,#f39a5f 2.5px,transparent 3px) 48% 88%/100% 100% no-repeat,radial-gradient(circle,#4fbf93 2.5px,transparent 3px) 92% 70%/100% 100% no-repeat,radial-gradient(circle,#c4456e 2px,transparent 2.5px) 70% 12%/100% 100% no-repeat}
+@media(min-width:760px){header .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.fan{order:0;height:260px}.fan img{width:180px;height:180px;top:30px}.fan img:nth-child(1){left:calc(50% - 230px)}.fan img:nth-child(2){left:calc(50% - 90px);top:10px}.fan img:nth-child(3){left:calc(50% + 50px)}}
+header h1{font-size:clamp(38px,7vw,60px)}
+header h1 em{font-style:normal;background:linear-gradient(90deg,#e8678f,#f39a5f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px 0 22px;max-width:60ch;color:var(--soft)}
+.lv{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#kat{margin-bottom:22px}#kat button,#skat button{min-height:40px;padding:0 16px;font-size:15px}
+.lv button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--soft);font-weight:400}
+.lv button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--rose);font-weight:400}
+#go{box-shadow:0 0 0 6px #e8678f22,0 10px 26px #e8678f44;min-height:60px;padding:0 34px;border:1px solid var(--acc);border-radius:999px;background:var(--acc);color:#fff;font-size:21px;font-weight:500;letter-spacing:.04em;transition:transform .1s,background .2s}
+#go:hover{background:var(--acc2)}#go:active{transform:scale(.97)}
+[hidden]{display:none!important}
+</style>
+<nav><div class="wrap"><a href="#zufall" data-v="zufall">Zufallsrezept</a><a href="#sammlung" data-v="sammlung">Rezeptsammlung</a></div></nav>
+<div id="v-zufall">
+<header>
+  <div class="dots"></div>
+  <div class="wrap">
+   <div>
+    <h1>Was backen wir <em>heute?</em></h1>
+    <p>Wähle, wie schwer es sein darf, und drück auf den Knopf. Du bekommst ein zufälliges Rezept mit Einkaufsliste und allen Schritten.</p>
+    <div class="lv" id="lv" role="group" aria-label="Schwierigkeit">
+      <button data-l="alle" aria-pressed="true">Egal</button>
+      <button data-l="einfach" aria-pressed="false">Einfach</button>
+      <button data-l="mittel" aria-pressed="false">Mittel</button>
+      <button data-l="schwer" aria-pressed="false">Schwer</button>
+    </div>
+    <div class="lv" id="kat" role="group" aria-label="Kategorie"></div>
+    <button id="go">Zufallsrezept!</button>
+   </div>
+   <div class="fan" aria-hidden="true"><img src="img/b13.jpg" alt=""><img src="img/b14.jpg" alt=""><img src="img/b8.jpg" alt=""></div>
+  </div>
+</header>
+
+<style>
+#out{padding:28px 0}
+.rc{background:#ffffffee;backdrop-filter:blur(6px);box-shadow:0 18px 44px #4a2c2214;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.pic{background:var(--rose);display:grid;place-items:center;padding:16px}
+.pic svg{width:min(100%,300px);height:auto}
+.pic:has(img){padding:0;display:block}.pic img{display:block;width:100%;height:100%;max-height:420px;object-fit:cover}
+.body{padding:24px 22px 30px}
+.tag{display:inline-block;padding:3px 14px;border-radius:999px;font-weight:400;font-size:14px;border:1px solid;margin-bottom:12px}
+.t-einfach{color:#2b8a66;background:#e2f6ee}.t-mittel{color:#b85d16;background:#ffeedd}.t-schwer{color:#c4456e;background:#ffe6ee}
+.body h2{font-size:clamp(32px,5vw,44px)}
+.meta{color:var(--soft);margin:8px 0 22px}
+.body h3,.rules h3{font-size:22px;font-weight:300;margin:24px 0 10px;color:var(--acc2)}
+.shop{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.shop label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 10px;border-radius:10px;cursor:pointer}
+.shop label:hover{background:var(--line)}
+.shop input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.shop input:checked+span{text-decoration:line-through;color:var(--soft)}
+ol.st{padding-left:0;margin:0;list-style:none;counter-reset:s}
+ol.st li{counter-increment:s;position:relative;padding:12px 0 12px 50px;border-top:1px solid var(--line)}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:var(--rose);color:var(--acc2);display:grid;place-items:center;font-weight:500}
+.empty{text-align:center;color:var(--soft);padding:30px 0}
+@media(min-width:760px){.rc{grid-template-columns:300px minmax(0,1fr)}.pic{align-items:start;padding:28px 20px}}
+.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}}
+</style>
+<main class="wrap" id="out"><p class="empty">Noch kein Rezept. Drück oben auf „Zufallsrezept!“</p></main>
+</div>
+
+<style>
+#v-sammlung{padding:30px 0 60px}
+#v-sammlung>.wrap>h1{background:linear-gradient(90deg,#c4456e,#e8678f 50%,#f39a5f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.empty{padding:50px 16px!important}
+#v-sammlung h1{font-size:clamp(36px,7vw,52px)}
+.lead{color:var(--soft);max-width:60ch;margin:10px 0 24px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.jump a{min-height:44px;display:flex;align-items:center;padding:0 18px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--ink);text-decoration:none}
+.jump a:hover{border-color:var(--acc)}
+#skat button{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--soft)}
+#skat button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--rose)}
+.tag.nb{color:#2b6f9a;background:#e3f1fb;border-color:transparent;margin-left:6px}
+.new.nbb{background:#2b6f9a;border-color:#2b6f9a}
+.tag.k{color:var(--soft);background:#f6ece6;border-color:transparent;margin-left:6px}
+.none{color:var(--soft);font-style:italic}
+.rules{background:#ffffffe6;box-shadow:0 10px 30px #4a2c220d;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;padding:6px 22px 18px;margin:20px 0}
+.rules ol,.rules ul{padding-left:22px;margin:0}.rules li{margin:6px 0}
+.grp{margin-top:36px}
+.grp>h2{font-size:34px;margin-bottom:6px}
+.grp>p{color:var(--soft);margin:0 0 14px}
+details.r{background:#ffffffe6;box-shadow:0 6px 20px #4a2c220a;backdrop-filter:blur(6px);transition:border-color .2s;border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.r summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px;cursor:pointer}
+details.r summary::-webkit-details-marker{display:none}
+details.r summary svg,details.r summary img{width:56px;height:56px;flex:none;background:var(--rose);border-radius:10px;object-fit:cover}
+details.r summary span{flex:1;font-size:20px;font-weight:300}
+details.r summary i{font-style:normal;color:var(--acc2);font-size:24px;transition:transform .2s}
+details.r[open] summary i{transform:rotate(45deg)}
+details.r .body{padding-top:4px;border-top:1px solid var(--line)}
+.addbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0 0}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:500}
+.btn.ghost{background:#fff;color:var(--acc2)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{color:var(--soft);font-size:15px}
+#add{background:#fff;border:1px solid var(--acc);box-shadow:0 14px 40px #4a2c2214;border-radius:20px;padding:6px 22px 22px;margin:18px 0}
+#add h3{font-size:24px;font-weight:300;margin:16px 0 6px}
+.mode{display:flex;gap:6px;margin:12px 0}
+.mode button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--soft)}
+.mode button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--rose)}
+#add input[type=url],#add textarea,#add select,#add input[type=text]{width:100%;font:300 16px/1.5 Jost,sans-serif;color:var(--ink);background:#fffaf7;border:1px solid var(--line);border-radius:12px;padding:12px}
+#add textarea{min-height:120px;resize:vertical}
+#add label.f{display:block;margin:14px 0 6px;color:var(--soft);font-size:15px}
+.drop{display:grid;place-items:center;text-align:center;min-height:120px;border:1.5px dashed var(--acc);background:#fffaf7;border-radius:14px;padding:16px;color:var(--soft);cursor:pointer}
+.drop input{display:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs img{height:72px;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#msg{margin:12px 0 0;color:var(--warm)}
+.del{min-height:44px;margin-top:18px;padding:0 18px;border-radius:999px;border:1px solid var(--acc2);background:#fff;color:var(--acc2)}
+.mine{display:none;margin-top:26px;padding:16px;border-radius:16px;background:#e9f7f1}
+body.mineon .mine{display:block}
+.mine h4{margin:0 0 4px;font-weight:400;font-size:18px;color:#2b8a66}
+.mine .hint{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.mph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.mph:empty{display:none}
+.mph figure{position:relative;margin:0}
+.mph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.mph button{position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;border-radius:999px;border:0;background:#fffe;color:var(--acc2);font-size:13px;padding:0 10px}
+.addph{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px dashed #2b8a66;color:#2b8a66;cursor:pointer;margin-bottom:10px}
+.addph input{display:none}
+.mine textarea{width:100%;min-height:96px;resize:vertical;font:300 16px/1.5 Jost,sans-serif;color:var(--ink);background:#fff;border:1px solid #cfeadf;border-radius:12px;padding:12px}
+.ms{margin:6px 0 0;font-size:13px;color:var(--soft);min-height:1em}
+.ask{display:none;margin-top:26px;padding:16px;border-radius:16px;background:var(--rose)}
+body.ai .ask{display:block}
+.ask h4{margin:0 0 4px;font-weight:400;font-size:18px;color:var(--acc2)}
+.ask .hint{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;min-height:46px;font:300 16px/1.4 Jost,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.ask button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:500}
+.ask button:disabled{opacity:.5}
+.log{display:grid;gap:8px;margin-bottom:10px}
+.log p{margin:0;padding:10px 14px;border-radius:14px;white-space:pre-wrap;max-width:92%}
+.log .q{justify-self:end;background:var(--acc);color:#fff}
+.log .a{background:#fff;color:var(--ink)}
+.new{font-size:13px;font-weight:400;color:#fff;background:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+</style>
+<section id="v-sammlung" hidden>
+ <div class="wrap">
+  <h1>Rezeptsammlung</h1>
+  <p class="lead">Alle 15 Rezepte auf einen Blick: 5 einfache, 5 mittlere und 5 schwere. Tipp auf ein Rezept, um Einkaufsliste und Schritte zu öffnen.</p>
+  <div class="jump"><a href="#sammlung" data-g="g-einfach">Einfach</a><a href="#sammlung" data-g="g-mittel">Mittel</a><a href="#sammlung" data-g="g-schwer">Schwer</a></div>
+  <div class="lv" id="skat" role="group" aria-label="Kategorie" style="margin-top:14px"></div>
+  <div class="addbar"><button class="btn" id="addOpen" disabled>+ Rezept hinzufügen</button><span class="note" id="addNote">Wird geladen …</span></div>
+  <div id="add" hidden>
+   <h3>Neues Rezept</h3>
+   <p class="note">Schick einen Screenshot, einen Link oder den Text. Claude liest das Rezept aus und schreibt es verständlich um. Du prüfst es, bevor es gespeichert wird.</p>
+   <div class="mode" id="mode"><button data-m="bild" aria-pressed="true">Screenshot</button><button data-m="link" aria-pressed="false">Link</button><button data-m="text" aria-pressed="false">Text</button></div>
+   <div data-p="bild"><label class="drop" id="drop"><input type="file" id="pics" accept="image/*" multiple>Screenshot hier ablegen oder tippen zum Auswählen (bis zu 4 Bilder)</label><div class="thumbs" id="thumbs"></div></div>
+   <div data-p="link" hidden><label class="f" for="link">Link zum Rezept</label><input type="url" id="link" placeholder="https://…"><p class="note">Claude kann Links nicht direkt öffnen, sondern sucht das Rezept im Netz. Das klappt bei bekannten Seiten meist, aber nicht immer. Ein Screenshot ist zuverlässiger.</p></div>
+   <div data-p="text" hidden><label class="f" for="raw">Rezepttext</label><textarea id="raw" placeholder="Rezept hier einfügen"></textarea></div>
+   <div class="row"><button class="btn" id="read">Rezept auslesen</button><button class="btn ghost" id="addClose">Abbrechen</button></div>
+   <p id="msg" role="status"></p>
+   <div id="check" hidden>
+    <h3>Prüfen und speichern</h3>
+    <label class="f" for="e-n">Name</label><input type="text" id="e-n">
+    <label class="f" for="e-l">Schwierigkeit</label><select id="e-l"><option value="einfach">Einfach</option><option value="mittel">Mittel</option><option value="schwer">Schwer</option></select>
+    <label class="f" for="e-k">Kategorie</label><select id="e-k"></select>
+    <label class="f" for="e-m">Kurzinfo (Menge · Zeit · Form)</label><input type="text" id="e-m">
+    <label class="f" for="e-z">Einkaufsliste (eine Zutat pro Zeile)</label><textarea id="e-z"></textarea>
+    <label class="f" for="e-w">Schritte (ein Schritt pro Zeile)</label><textarea id="e-w" style="min-height:200px"></textarea>
+    <div class="row"><button class="btn" id="save">Speichern</button></div>
+   </div>
+  </div>
+  <div id="book"></div>
+ </div>
+</section>
+
+<script>
+{
+const R=[
+{n:"Schoko-Muffins",l:"einfach",s:"muffin",c:"#6b3b24",m:"12 Stück · ca. 45 Minuten · Muffinblech mit 12 Papierförmchen",
+z:["200 g Mehl","2 TL Backpulver","30 g Kakaopulver (ohne Zucker, zum Backen)","120 g Zucker","1 P. Vanillezucker","1 Prise Salz","2 Eier","100 ml Sonnenblumenöl","200 ml Milch","100 g Schokotropfen","12 Papierförmchen"],
+w:["Ofen auf 180 °C vorheizen. Papierförmchen ins Muffinblech setzen.","Mehl, Backpulver, Kakao, Zucker, Vanillezucker und Salz in einer Schüssel mischen.","In einer zweiten Schüssel Eier, Öl und Milch verquirlen.","Die nasse Mischung zu der trockenen kippen und nur kurz mit einem Löffel verrühren, bis kein Mehl mehr zu sehen ist. Nicht zu lange rühren, sonst werden die Muffins zäh.","Schokotropfen unterheben.","Teig in die Förmchen verteilen, jedes etwa zu zwei Dritteln voll.","20–25 Minuten backen. Stäbchenprobe machen, dann abkühlen lassen."]},
+{n:"Bananenbrot",l:"einfach",s:"loaf",c:"#b5793a",m:"1 Kastenform (25 cm) · ca. 1 Stunde 15 Minuten",
+z:["3 sehr reife Bananen (mit braunen Flecken)","2 Eier","80 g Zucker","80 ml Sonnenblumenöl","250 g Mehl","1 P. Backpulver","1 Prise Salz","1 TL Zimt","etwas Butter für die Form"],
+w:["Ofen auf 175 °C vorheizen. Kastenform mit Butter einfetten.","Bananen schälen und mit einer Gabel zu Brei zerdrücken.","Eier, Zucker und Öl dazugeben und gut verrühren.","Mehl, Backpulver, Salz und Zimt dazugeben und kurz unterrühren.","Teig in die Form füllen und glatt streichen.","50–60 Minuten backen. Wird die Oberfläche zu dunkel, ein Stück Alufolie locker drauflegen.","Stäbchenprobe machen. 10 Minuten in der Form ruhen lassen, dann rausnehmen."]},
+{n:"Haferflocken-Kekse",l:"einfach",s:"cookie",c:"#c89155",m:"ca. 25 Kekse · ca. 35 Minuten · Backblech mit Backpapier",
+z:["125 g weiche Butter","100 g brauner Zucker","1 Ei","1 P. Vanillezucker","150 g zarte Haferflocken","100 g Mehl","½ TL Backpulver","1 Prise Salz","50 g Schokotropfen oder Rosinen (nach Geschmack)","Backpapier"],
+w:["Ofen auf 180 °C vorheizen. Blech mit Backpapier belegen.","Butter und Zucker mit dem Handrührgerät cremig rühren.","Ei und Vanillezucker dazugeben und weiterrühren.","Haferflocken, Mehl, Backpulver und Salz dazugeben und mit einem Löffel unterrühren. Dann Schokotropfen oder Rosinen untermischen.","Mit zwei Teelöffeln kleine Häufchen aufs Blech setzen. Lass etwa 5 cm Platz dazwischen, die Kekse laufen breit.","12–14 Minuten backen, bis die Ränder goldbraun sind.","Kekse auf dem Blech 5 Minuten abkühlen lassen. Warm sind sie noch weich und zerbrechen leicht."]},
+{n:"Zitronenkuchen",l:"einfach",s:"loaf",c:"#e8b84a",t:"#fff8d6",m:"1 Kastenform (25 cm) · ca. 1 Stunde 20 Minuten",
+z:["250 g weiche Butter","200 g Zucker","4 Eier","250 g Mehl","2 TL Backpulver","2 Bio-Zitronen (die Schale wird mitgegessen)","150 g Puderzucker","etwas Butter für die Form"],
+w:["Ofen auf 175 °C vorheizen. Kastenform einfetten.","Zitronen heiß waschen. Von einer Zitrone mit der feinen Reibe nur das Gelbe der Schale abreiben. Dann beide Zitronen auspressen.","Butter und Zucker mit dem Handrührgerät ca. 3 Minuten hell und cremig rühren.","Eier einzeln dazugeben, nach jedem Ei kurz weiterrühren.","Mehl und Backpulver mischen und mit der Zitronenschale und 2 EL Zitronensaft unterrühren.","Teig in die Form füllen und 50–60 Minuten backen. Stäbchenprobe machen.","Kuchen abkühlen lassen. Puderzucker mit 2–3 EL Zitronensaft zu einem dicken Guss verrühren und über den Kuchen streichen."]},
+{n:"Zimt-Blätterteigschnecken",l:"einfach",s:"roll",c:"#d9a05b",m:"ca. 15 Stück · ca. 30 Minuten · Backblech mit Backpapier",
+z:["1 Rolle Blätterteig aus dem Kühlregal (ca. 275 g)","30 g Butter","3 EL Zucker","1 TL Zimt"],
+w:["Ofen auf 200 °C vorheizen. Blätterteig 10 Minuten vorher aus dem Kühlschrank nehmen.","Butter in einem kleinen Topf oder in der Mikrowelle schmelzen.","Zucker und Zimt in einer Tasse mischen.","Blätterteig mit dem Backpapier ausrollen. Mit der Butter bestreichen und den Zimtzucker darüberstreuen.","Teig von der langen Seite her fest aufrollen.","Die Rolle mit einem scharfen Messer in ca. 2 cm dicke Scheiben schneiden. Schnecken mit der Schnittseite nach oben aufs Blech legen.","12–15 Minuten backen, bis sie goldbraun sind."]},
+{n:"Marmorkuchen",l:"mittel",s:"bundt",c:"#c8955c",m:"1 Gugelhupfform (22–24 cm) · ca. 1 Stunde 30 Minuten",
+z:["250 g weiche Butter","200 g Zucker plus 2 EL","1 P. Vanillezucker","1 Prise Salz","4 Eier","375 g Mehl","1 P. Backpulver","125 ml Milch plus 2 EL","20 g Kakaopulver (ohne Zucker)","Puderzucker zum Bestäuben","etwas Butter und Mehl für die Form"],
+w:["Ofen auf 175 °C vorheizen. Form einfetten und mit etwas Mehl ausstreuen. Überschüssiges Mehl rausklopfen.","Butter, 200 g Zucker, Vanillezucker und Salz ca. 3 Minuten cremig rühren.","Eier einzeln unterrühren.","Mehl und Backpulver mischen. Abwechselnd mit 125 ml Milch unterrühren.","Die Hälfte vom Teig in die Form füllen.","Unter den Rest Kakao, 2 EL Zucker und 2 EL Milch rühren. Diesen dunklen Teig auf den hellen geben.","Mit einer Gabel einmal spiralförmig durch beide Teige ziehen. So entsteht das Marmormuster. Nicht zu viel rühren, sonst wird alles braun.","55–60 Minuten backen, Stäbchenprobe machen. 10 Minuten abkühlen lassen, dann auf ein Gitter stürzen und mit Puderzucker bestäuben."]},
+{n:"Apfel-Streuselkuchen vom Blech",l:"mittel",s:"sheet",c:"#d7a868",m:"1 Backblech · ca. 1 Stunde 30 Minuten",
+z:["325 g Butter (200 g weich, 125 g kalt)","325 g Zucker","1 P. Vanillezucker","4 Eier","600 g Mehl","1 P. Backpulver","100 ml Milch","1 kg Äpfel (z. B. Boskoop oder Elstar)","1 TL Zimt","Backpapier"],
+w:["Ofen auf 180 °C vorheizen. Blech mit Backpapier belegen.","Äpfel schälen, vierteln, Kerngehäuse rausschneiden und in dünne Scheiben schneiden.","Für den Teig: 200 g weiche Butter, 200 g Zucker und Vanillezucker cremig rühren. Eier einzeln unterrühren.","400 g Mehl mit dem Backpulver mischen und abwechselnd mit der Milch unterrühren.","Teig aufs Blech streichen und die Apfelscheiben darauf verteilen.","Für die Streusel: 200 g Mehl, 125 g Zucker, Zimt und 125 g kalte Butter in Stücken in eine Schüssel geben. Mit den Fingern zu Krümeln reiben.","Streusel über die Äpfel streuen und 35–40 Minuten backen, bis die Streusel goldbraun sind."]},
+{n:"Ausstechplätzchen mit Zuckerguss",l:"mittel",s:"star",c:"#e6b76a",m:"ca. 50 Plätzchen · ca. 2 Stunden inklusive Kühlzeit",
+z:["300 g Mehl","200 g kalte Butter","100 g Zucker","1 P. Vanillezucker","1 Ei","1 Prise Salz","200 g Puderzucker","1 Zitrone (oder Wasser)","bunte Zuckerstreusel","Ausstechformen","Frischhaltefolie und Backpapier"],
+w:["Mehl, Zucker, Vanillezucker und Salz mischen. Kalte Butter in kleinen Stücken und das Ei dazugeben.","Mit den Händen schnell zu einem glatten Teig kneten. Schnell, weil warme Hände die Butter weich machen.","Teig in Folie wickeln und mindestens 1 Stunde in den Kühlschrank legen.","Ofen auf 180 °C vorheizen. Blech mit Backpapier belegen.","Teig auf etwas Mehl ca. 3–4 mm dick ausrollen. Plätzchen ausstechen und aufs Blech legen.","8–10 Minuten backen. Sie sollen nur am Rand leicht braun werden.","Puderzucker mit 2–3 EL Zitronensaft oder Wasser zu einem dicken Guss verrühren. Abgekühlte Plätzchen damit bestreichen und sofort Streusel draufstreuen."]},
+{n:"Zimtschnecken mit Hefeteig",l:"mittel",s:"roll",c:"#c98a4b",t:"#fff",m:"12 Stück · ca. 2 Stunden 30 Minuten inklusive Gehzeit",
+z:["500 g Mehl","1 P. Trockenhefe (7 g)","70 g Zucker","1 Prise Salz","250 ml Milch plus 2 EL","150 g weiche Butter","1 Ei","100 g brauner Zucker","2 TL Zimt","100 g Puderzucker","Backpapier"],
+w:["Milch leicht erwärmen. Sie soll lauwarm sein, also so warm wie dein Finger. Zu heiße Milch macht die Hefe kaputt.","Mehl, Hefe, Zucker und Salz mischen. Milch, 70 g Butter und das Ei dazugeben.","Mit den Knethaken vom Handrührgerät ca. 5 Minuten zu einem glatten Teig kneten.","Schüssel mit einem Geschirrtuch abdecken und an einem warmen Ort 1 Stunde gehen lassen. Der Teig soll doppelt so groß werden.","Teig auf etwas Mehl zu einem Rechteck ausrollen (ca. 40 × 30 cm). Mit 80 g weicher Butter bestreichen, braunen Zucker und Zimt darüberstreuen.","Von der langen Seite her aufrollen und in 12 Scheiben schneiden. Aufs Blech legen und nochmal 20–30 Minuten gehen lassen.","Ofen auf 180 °C vorheizen und 20–25 Minuten backen.","Puderzucker mit 2 EL Milch verrühren und über die warmen Schnecken träufeln."]},
+{n:"Käsekuchen",l:"mittel",s:"cake",c:"#f3d98c",t:"#c98a4b",m:"1 Springform (26 cm) · ca. 2 Stunden plus Abkühlen",
+z:["200 g Mehl","260 g Zucker (80 g Boden, 180 g Füllung)","100 g kalte Butter","4 Eier (1 Boden, 3 Füllung)","1 TL Backpulver","1 kg Magerquark","1 P. Vanillezucker","1 P. Vanille-Puddingpulver","200 ml Milch","100 ml Sonnenblumenöl","1 Zitrone","etwas Butter für die Form"],
+w:["Für den Boden: Mehl, 80 g Zucker, Backpulver, Butter in Stücken und 1 Ei schnell zu einem Teig kneten. 30 Minuten kühl stellen.","Ofen auf 170 °C vorheizen. Springform einfetten.","Teig in die Form drücken und einen ca. 3 cm hohen Rand hochziehen.","Für die Füllung: Quark, 180 g Zucker, Vanillezucker, Puddingpulver, 3 Eier, Milch, Öl und den Saft einer halben Zitrone glatt rühren.","Füllung auf den Boden gießen.","60–70 Minuten backen. Die Mitte darf noch leicht wackeln, sie wird beim Abkühlen fest.","Ofen ausschalten und die Tür einen Spalt öffnen. Kuchen 30 Minuten drin lassen, dann ganz abkühlen lassen. So reißt er weniger ein."]},
+{n:"Hefezopf",l:"schwer",s:"braid",c:"#c97f3a",m:"1 Zopf · ca. 2 Stunden 30 Minuten inklusive Gehzeit",
+z:["500 g Mehl","1 P. Trockenhefe (7 g)","70 g Zucker","1 Prise Salz","200 ml Milch plus 1 EL","80 g weiche Butter","2 Eier (1 für den Teig, 1 Eigelb zum Bestreichen)","2 EL Hagelzucker","Backpapier"],
+w:["Milch lauwarm machen. Mehl, Hefe, Zucker und Salz mischen. Milch, Butter und 1 Ei dazugeben.","Mit den Knethaken ca. 5 Minuten kneten, bis der Teig glatt ist und nicht mehr klebt.","Abgedeckt an einem warmen Ort 1 Stunde gehen lassen, bis er doppelt so groß ist.","Teig kurz durchkneten und in 3 gleich große Stücke teilen. Am besten abwiegen.","Jedes Stück zu einem ca. 40 cm langen Strang rollen. Die 3 Stränge oben zusammendrücken und wie einen Haarzopf flechten. Die Enden unterklappen.","Zopf aufs Blech legen und nochmal 30 Minuten gehen lassen. Ofen auf 180 °C vorheizen.","Eigelb mit 1 EL Milch verquirlen, den Zopf damit bestreichen und Hagelzucker drüberstreuen.","30–35 Minuten backen. Klingt er hohl, wenn du unten draufklopfst, ist er fertig."]},
+{n:"Windbeutel",l:"schwer",s:"puff",c:"#d9a05b",m:"ca. 12 Stück · ca. 1 Stunde 30 Minuten · Spritzbeutel mit Sterntülle",
+z:["250 ml Wasser","60 g Butter","1 Prise Salz","150 g Mehl","4 Eier","400 g Schlagsahne","2 P. Sahnesteif","1 P. Vanillezucker","Puderzucker zum Bestäuben","Backpapier"],
+w:["Ofen auf 200 °C vorheizen. Blech mit Backpapier belegen.","Wasser, Butter und Salz in einem Topf aufkochen. Topf vom Herd nehmen und das ganze Mehl auf einmal reinschütten.","Topf zurück auf den Herd stellen. Mit einem Kochlöffel kräftig rühren, bis sich ein glatter Kloß bildet und unten am Topf ein weißer Belag entsteht. Das dauert ca. 1 Minute.","Teigkloß in eine Schüssel geben und 5 Minuten abkühlen lassen.","Eier einzeln mit den Knethaken unterrühren. Erst das nächste Ei nehmen, wenn das vorige ganz im Teig verschwunden ist. Der Teig soll glänzen und schwer vom Löffel fallen.","Teig in den Spritzbeutel füllen und 12 Häufchen mit viel Abstand aufs Blech spritzen.","25–30 Minuten backen. Wichtig: In den ersten 20 Minuten die Ofentür nicht öffnen, sonst fallen die Windbeutel zusammen.","Abkühlen lassen und waagerecht aufschneiden. Sahne mit Sahnesteif und Vanillezucker steif schlagen, einfüllen, Deckel drauf und mit Puderzucker bestäuben."]},
+{n:"Biskuitrolle mit Sahne und Früchten",l:"schwer",s:"swiss",c:"#e9be72",m:"1 Rolle · ca. 1 Stunde 30 Minuten plus 1 Stunde Kühlen",
+z:["4 Eier","100 g Zucker plus 2 EL","1 P. Vanillezucker","1 Prise Salz","80 g Mehl","20 g Speisestärke","½ TL Backpulver","400 g Schlagsahne","2 P. Sahnesteif","250 g Erdbeeren (im Winter: Himbeeren aus der Tiefkühltruhe, aufgetaut)","Backpapier und ein sauberes Geschirrtuch"],
+w:["Ofen auf 200 °C vorheizen. Blech mit Backpapier belegen.","Eier, 100 g Zucker, Vanillezucker und Salz mit dem Handrührgerät mindestens 5 Minuten schlagen, bis die Masse hell, dick und schaumig ist. Das ist der wichtigste Schritt.","Mehl, Stärke und Backpulver mischen, über die Eimasse sieben und vorsichtig mit einem Teigschaber unterheben. Nicht rühren, sonst geht die Luft raus.","Teig gleichmäßig aufs Blech streichen und 10–12 Minuten backen, bis er hellgolden ist.","Geschirrtuch auf den Tisch legen und mit 2 EL Zucker bestreuen. Biskuit sofort darauf stürzen und das Backpapier abziehen.","Biskuit mit dem Tuch von der kurzen Seite her aufrollen und so abkühlen lassen. So bricht er später nicht.","Sahne mit Sahnesteif steif schlagen. Früchte klein schneiden.","Biskuit vorsichtig wieder aufrollen, mit Sahne bestreichen, Früchte drauf verteilen und ohne Tuch wieder aufrollen. 1 Stunde kühlen."]},
+{n:"Schwarzwälder Kirschtorte",l:"schwer",s:"cake",c:"#4a2618",t:"#fff",k:1,m:"1 Springform (26 cm) · ca. 3 Stunden plus 1 Nacht Ruhezeit",
+z:["6 Eier","230 g Zucker plus 2 EL","3 P. Vanillezucker","150 g Mehl","75 g Speisestärke","30 g Kakaopulver (ohne Zucker)","2 TL Backpulver","1 Glas Sauerkirschen (720 ml)","800 g Schlagsahne","4 P. Sahnesteif","100 g Schokoraspeln","Backpapier"],
+w:["Tag 1: Ofen auf 175 °C vorheizen. Boden der Springform mit Backpapier auslegen, den Rand nicht einfetten.","Eier, 180 g Zucker und 1 P. Vanillezucker mindestens 5 Minuten dick und schaumig schlagen.","Mehl, 50 g Stärke, Kakao und Backpulver mischen, darübersieben und vorsichtig unterheben.","In die Form füllen und 30–35 Minuten backen. Stäbchenprobe machen. Über Nacht abkühlen lassen, dann lässt er sich besser schneiden.","Tag 2: Kirschen abtropfen lassen und den Saft auffangen. 250 ml Saft mit 2 EL Zucker aufkochen. 25 g Stärke mit etwas kaltem Saft glatt rühren, reinrühren und 1 Minute köcheln. Kirschen untermischen (ein paar für die Deko zurücklegen) und abkühlen lassen.","Biskuit mit einem langen Messer zweimal waagerecht durchschneiden, sodass 3 Böden entstehen. Lass dir dabei helfen.","Sahne mit Sahnesteif, 50 g Zucker und 2 P. Vanillezucker steif schlagen.","Ersten Boden auf eine Platte legen. Kirschen darauf verteilen, dann eine Schicht Sahne. Zweiten Boden drauf, wieder Sahne. Dritten Boden drauf.","Ganze Torte rundherum mit Sahne einstreichen. Rand und Oberfläche mit Schokoraspeln bestreuen, Sahnetupfen und Kirschen obendrauf setzen.","Mindestens 2 Stunden kalt stellen. Im Original kommt Kirschschnaps in die Torte. Hier wird er weggelassen."]},
+{n:"Macarons mit Schokofüllung",l:"schwer",s:"macaron",c:"#f19bb8",m:"ca. 20 Stück · ca. 2 Stunden 30 Minuten · Spritzbeutel mit runder Tülle",
+z:["100 g gemahlene Mandeln, geschält (sehr fein)","100 g Puderzucker","3 Eier (nur das Eiweiß, ca. 75 g)","75 g Zucker","Lebensmittelfarbe als Gel (nach Wunsch)","100 g Zartbitterschokolade","80 g Schlagsahne","Backpapier"],
+w:["Eier trennen. Das Eiweiß soll Zimmertemperatur haben und darf kein bisschen Eigelb enthalten.","Mandeln und Puderzucker zusammen durch ein feines Sieb streichen. Grobe Reste wegwerfen.","Eiweiß steif schlagen. Dabei den Zucker langsam einrieseln lassen. Weiterschlagen, bis der Eischnee glänzt und Spitzen stehen bleiben. Jetzt Farbe dazugeben.","Mandelmischung in 2 Portionen mit dem Teigschaber unterheben. Die Masse soll wie zähflüssige Lava vom Schaber fließen. Zu wenig gerührt: Macarons werden buckelig. Zu viel: Sie laufen auseinander.","Masse in den Spritzbeutel füllen und kleine Kreise (3 cm) aufs Backpapier spritzen. Blech ein paarmal fest auf den Tisch klopfen, damit Luftblasen rausgehen.","30–60 Minuten liegen lassen, bis sich eine Haut bildet. Tippst du drauf, darf nichts mehr kleben.","Ofen auf 150 °C vorheizen und 13–15 Minuten backen. Ganz abkühlen lassen, erst dann vom Papier lösen.","Für die Füllung Sahne erhitzen, über die gehackte Schokolade gießen, 2 Minuten warten und glatt rühren. Fest werden lassen, dann je 2 Hälften damit zusammensetzen.","Am besten schmecken sie nach 1 Tag im Kühlschrank. Keine Sorge: Macarons gelingen den meisten erst beim zweiten oder dritten Versuch."]}
+];
+
+const plate='<ellipse cx="150" cy="232" rx="130" ry="22" fill="#fff" opacity=".9"/>';
+const D={
+muffin:r=>`<path d="M90 160 L210 160 L195 225 L105 225Z" fill="#fff" stroke="#e5c9b8" stroke-width="3"/><path d="M95 165 v55 M120 165 v58 M150 165 v60 M180 165 v58 M205 165 v55" stroke="#e5c9b8" stroke-width="3"/><path d="M80 165 Q75 95 150 85 Q225 95 220 165Z" fill="${r.c}"/><g fill="#2b140c"><circle cx="120" cy="120" r="6"/><circle cx="160" cy="105" r="6"/><circle cx="185" cy="135" r="6"/><circle cx="140" cy="145" r="6"/></g>`,
+loaf:r=>`<rect x="55" y="140" width="190" height="85" rx="14" fill="${r.c}"/><path d="M55 160 Q150 100 245 160 L245 150 Q150 85 55 150Z" fill="${r.t||'#8a5426'}"/>${r.t?'<path d="M90 145 q5 20 0 30 M130 135 q5 25 0 35 M170 135 q5 25 0 35 M210 145 q5 20 0 30" stroke="#fff8d6" stroke-width="6" stroke-linecap="round" fill="none"/>':'<path d="M100 135 q50 -25 100 0" stroke="#6a3c1a" stroke-width="5" fill="none"/>'}`,
+cookie:r=>[[100,180],[200,180],[150,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="52" fill="${r.c}"/><g fill="#5a3016"><circle cx="${x-15}" cy="${y-12}" r="5"/><circle cx="${x+18}" cy="${y-5}" r="6"/><circle cx="${x-4}" cy="${y+18}" r="5"/></g>`).join(''),
+roll:r=>`<circle cx="150" cy="160" r="75" fill="${r.c}"/><path d="M150 160 m0 0 a8 8 0 0 1 16 0 a20 20 0 0 1 -40 0 a32 32 0 0 1 64 0 a44 44 0 0 1 -88 0 a56 56 0 0 1 112 0" stroke="#7a4420" stroke-width="7" fill="none"/>${r.t?'<path d="M95 120 q30 20 60 -5 q30 -20 55 10" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/>':''}`,
+bundt:r=>`<path d="M60 220 Q60 120 150 110 Q240 120 240 220Z" fill="${r.c}"/><path d="M80 205 q30 -40 60 -10 q30 30 70 -20" stroke="#5a3016" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="118" rx="20" ry="7" fill="#fff6ef"/><path d="M85 135 q65 -30 130 0" stroke="#fff" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>`,
+sheet:r=>`<rect x="40" y="150" width="220" height="70" rx="8" fill="${r.c}"/><path d="M40 160h220" stroke="#9bc25b" stroke-width="8"/>${Array.from({length:22},(_,i)=>`<circle cx="${52+(i%11)*20}" cy="${148+(i>10?14:0)}" r="9" fill="#f1cd8a"/>`).join('')}`,
+star:r=>[[105,165,'#ff8fab'],[195,165,'#8ad1ff'],[150,115,'#fff']].map(([x,y,g])=>`<path transform="translate(${x} ${y})" d="M0-48 14-16 48-14 22 8 30 42 0 24-30 42-22 8-48-14-14-16Z" fill="${r.c}"/><path transform="translate(${x} ${y}) scale(.72)" d="M0-48 14-16 48-14 22 8 30 42 0 24-30 42-22 8-48-14-14-16Z" fill="${g}"/>`).join(''),
+cake:r=>`<path d="M60 130 h180 v90 h-180Z" fill="${r.c}"/><ellipse cx="150" cy="130" rx="90" ry="22" fill="${r.k?'#fff':r.c}"/>${r.k?'<rect x="60" y="155" width="180" height="12" fill="#fff"/><rect x="60" y="190" width="180" height="12" fill="#fff"/>'+[110,150,190].map(x=>`<circle cx="${x}" cy="112" r="12" fill="#fff"/><circle cx="${x}" cy="100" r="9" fill="#b3122e"/>`).join(''):`<ellipse cx="150" cy="130" rx="90" ry="22" fill="#e9c56a"/><path d="M60 205h180v15h-180Z" fill="${r.t}"/>`}`,
+braid:r=>`<g fill="${r.c}">${[0,1,2,3,4].map(i=>`<ellipse cx="${80+i*35}" cy="${150+(i%2?12:-12)}" rx="32" ry="40" transform="rotate(${i%2?-30:30} ${80+i*35} ${150+(i%2?12:-12)})"/>`).join('')}</g>${Array.from({length:18},(_,i)=>`<rect x="${70+(i*17)%160}" y="${125+(i*29)%50}" width="6" height="6" fill="#fff"/>`).join('')}`,
+puff:r=>[[100,170],[200,170],[150,125]].map(([x,y])=>`<ellipse cx="${x}" cy="${y+20}" rx="48" ry="26" fill="${r.c}"/><path d="M${x-50} ${y+8} q50 -25 100 0" stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none"/><ellipse cx="${x}" cy="${y-8}" rx="46" ry="28" fill="${r.c}"/><circle cx="${x-12}" cy="${y-20}" r="3" fill="#fff"/><circle cx="${x+10}" cy="${y-14}" r="3" fill="#fff"/>`).join(''),
+swiss:r=>`<rect x="70" y="130" width="160" height="90" rx="45" fill="${r.c}"/><circle cx="215" cy="175" r="45" fill="${r.c}"/><path d="M215 175 m0 0 a6 6 0 0 1 12 0 a16 16 0 0 1 -32 0 a26 26 0 0 1 52 0 a36 36 0 0 1 -72 0" stroke="#fff" stroke-width="9" fill="none"/><circle cx="200" cy="160" r="5" fill="#e03150"/><circle cx="228" cy="188" r="5" fill="#e03150"/>`,
+macaron:r=>[[100,175,r.c],[200,175,'#c9a7e8'],[150,125,'#9fdcb5']].map(([x,y,g])=>`<ellipse cx="${x}" cy="${y+14}" rx="44" ry="16" fill="${g}"/><rect x="${x-40}" y="${y-2}" width="80" height="12" rx="6" fill="#4a2618"/><ellipse cx="${x}" cy="${y-6}" rx="44" ry="20" fill="${g}"/>`).join('')
+};
+const PH=Object.fromEntries(Array.from({length:15},(_,i)=>'b'+i).map(k=>[k,'img/'+k+'.jpg']));
+const pic=r=>(r.f||PH[r.id])?`<img src="${r.f||PH[r.id]}" alt="Foto: ${r.n}" loading="lazy">`:`<svg viewBox="0 0 300 260" role="img" aria-label="Zeichnung: ${r.n}">${plate}${D[r.s](r)}</svg>`;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const out=$('out'),book=$('book'),lvBox=$('lv');
+const LV=['einfach','mittel','schwer'],SH=Object.keys(D);
+const KAT=['Kuchen','Torten','Blechkuchen','Kekse & Plätzchen','Kleingebäck','Hefegebäck'];
+const KB=[4,0,3,0,4,0,2,3,5,1,5,4,1,1,4];
+R.forEach((r,i)=>{r.id='b'+i;r.kat=KAT[KB[i]]});
+let extra=[],db=null,pending=null;
+const all=()=>R.concat(extra);
+const byId=id=>all().find(r=>r.id===id);
+let st={lv:'alle',kat:'alle',sk:'alle',cur:null,ticks:{}};
+const chips=(el,key)=>{el.innerHTML=['alle',...KAT].map(k=>`<button data-k="${esc(k)}" aria-pressed="${st[key]===k}">${k==='alle'?'Alle Kategorien':esc(k)}</button>`).join('')};
+$('e-k').innerHTML=KAT.map(k=>`<option>${esc(k)}</option>`).join('');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const parts=(r,head)=>{const t=st.ticks[r.id]||[];return `${head?`<span class="tag t-${r.l}">${cap(r.l)}</span><span class="tag k">${esc(r.kat)}</span>${r.nb?'<span class="tag nb">Ohne Backen</span>':''}<h2>${esc(r.n)}</h2>`:''}<p class="meta">${head?'':esc(r.kat)+' · '}${esc(r.m)}</p>
+  <h3>Einkaufsliste</h3><ul class="shop" data-i="${esc(r.id)}">${r.z.map((z,j)=>`<li><label><input type="checkbox" data-j="${j}"${t[j]?' checked':''}><span>${esc(z)}</span></label></li>`).join('')}</ul>
+  <h3>So geht's</h3><ol class="st">${r.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>${mineBox(r)}${askBox(r)}${r.x&&db?`<button class="del" data-del="${esc(r.id)}">Rezept löschen</button>`:''}`};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>st);
+
+function show(id,anim){
+  const r=byId(id);if(!r)return;st.cur=id;
+  out.innerHTML=`<article class="rc${anim?' pop':''}"><div class="pic">${pic(r)}</div><div class="body">${parts(r,1)}</div></article>`;
+  snap();
+}
+const G={einfach:'Diese Rezepte klappen auch beim allerersten Mal.',mittel:'Hier brauchst du etwas mehr Zeit und Geduld: Teig kühlen, Hefe gehen lassen oder zwei Teige mischen.',schwer:'Diese Rezepte brauchen Übung, Zeit und ein bisschen Mut. Wenn es beim ersten Mal nicht perfekt wird, ist das normal.'};
+function renderBook(){
+  const open=[...book.querySelectorAll('details[open]')].map(d=>d.dataset.id);
+  let k=0;
+  book.innerHTML=LV.map(g=>`<div class="grp" id="g-${g}"><h2>${cap(g)}</h2><p>${G[g]}</p>${(x=>x.length?x:[null])(all().filter(r=>r.l===g&&(st.sk==='alle'||r.kat===st.sk))).map(r=>!r?'<p class="none">Keine Rezepte in dieser Kategorie.</p>':`<details class="r" data-id="${esc(r.id)}"${open.includes(r.id)?' open':''}><summary>${pic(r)}<span>${esc(r.n)}${r.x?'<b class="new">neu</b>':''}${r.nb?'<b class="new nbb">ohne Backen</b>':''}</span><i>+</i></summary><div class="body">${parts(r,0)}</div></details>`).join('')}</div>`).join('');
+  chips($('skat'),'sk');
+}
+function view(){const v=location.hash==='#sammlung'?'sammlung':'zufall';$('v-zufall').hidden=v!=='zufall';$('v-sammlung').hidden=v!=='sammlung';document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',view);
+document.querySelector('.jump').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$(a.dataset.g).scrollIntoView({behavior:'smooth'})}});
+function setLv(l){st.lv=l;lvBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+function random(){
+  const pool=all().filter(r=>(st.lv==='alle'||r.l===st.lv)&&(st.kat==='alle'||r.kat===st.kat)).map(r=>r.id);
+  const c=pool.length>1?pool.filter(i=>i!==st.cur):pool;
+  if(!c.length){st.cur=null;out.innerHTML='<p class="empty">Für diese Kombination gibt es noch kein Rezept. Wähle eine andere Schwierigkeit oder Kategorie.</p>';return}
+  show(c[Math.floor(Math.random()*c.length)],true);
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+lvBox.addEventListener('click',e=>{const b=e.target.closest('button');if(b){setLv(b.dataset.l);snap()}});
+$('go').addEventListener('click',random);
+$('kat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.kat=b.dataset.k;chips($('kat'),'kat');snap()}});
+$('skat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sk=b.dataset.k;renderBook();snap()}});
+document.addEventListener('change',e=>{const j=e.target.dataset.j,u=e.target.closest('.shop');if(j==null||!u)return;const i=u.dataset.i;(st.ticks[i]??=[])[j]=e.target.checked;document.querySelectorAll('.shop').forEach(s=>{if(s.dataset.i===i){const x=s.querySelector(`input[data-j="${j}"]`);if(x)x.checked=e.target.checked}});snap()});
+addEventListener('claude:export',e=>e.detail.setRows('#book',all().map(r=>({Rezept:r.n,Kategorie:r.kat,Schwierigkeit:r.l,Infos:r.m,Einkaufsliste:r.z.join('; '),Schritte:r.w.join(' ')}))));
+
+/* --- Gespeicherte Rezepte (geteilt) --- */
+const str=(v,n)=>typeof v==='string'?v.slice(0,n).trim():'';
+const arr=(v,n)=>Array.isArray(v)?v.map(x=>str(x,400)).filter(Boolean).slice(0,n):[];
+function clean(o,id){
+  const r={id,x:1,n:str(o.n,80),l:LV.includes(o.l)?o.l:'mittel',kat:KAT.includes(o.kat)?o.kat:'Kuchen',m:str(o.m,160),z:arr(o.z,40),w:arr(o.w,30),s:SH.includes(o.s)?o.s:'muffin',c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#c98a4b',f:/^img\/u-[a-z0-9-]+\.jpg$/.test(o.foto)?o.foto:null,nb:o.nb===true};
+  if(r.s==='cake'){r.t='#c98a4b';r.k=0}
+  if(r.s==='loaf')r.t=null;
+  return r.n&&r.z.length&&r.w.length?r:null;
+}
+const note=$('addNote'),openBtn=$('addOpen'),box=$('add'),msg=$('msg');
+let sample=null,mode='bild',files=[];
+async function initShared(){
+  const t=setTimeout(()=>{if(!db)note.textContent='Eigene Rezepte sind gerade nicht erreichbar.'},10000);
+  try{db=await window.claude?.use?.('db')}catch{db=null}
+  clearTimeout(t);
+  if(!db){note.textContent='Zum Hinzufügen eigener Rezepte musst du bei Claude angemeldet sein.';return}
+  try{sample=await window.claude.use('sample')}catch{sample=null}
+  openBtn.disabled=!sample;
+  document.body.classList.toggle('ai',!!sample);
+  note.textContent=sample?'Eigene Rezepte sind für alle sichtbar, die diese Seite öffnen.':'Rezepte auslesen ist in dieser Ansicht nicht verfügbar.';
+  db.collection('rezepte').onSnapshot(s=>{
+    extra=s.docs.map(d=>clean(d.data()||{},'u-'+d.id)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n,'de'));
+    renderBook();
+  },()=>{note.textContent='Eigene Rezepte konnten nicht geladen werden.'});
+}
+openBtn.addEventListener('click',()=>{box.hidden=false;openBtn.hidden=true;box.scrollIntoView({behavior:'smooth',block:'start'})});
+$('addClose').addEventListener('click',resetAdd);
+function resetAdd(){box.hidden=true;openBtn.hidden=false;files=[];$('thumbs').innerHTML='';$('pics').value='';$('link').value='';$('raw').value='';$('check').hidden=true;msg.textContent=''}
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));box.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==mode)});
+function addFiles(list){files=[...files,...[...list].filter(f=>f.type.startsWith('image/'))].slice(0,4);$('thumbs').innerHTML='';files.forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);i.alt='Screenshot';$('thumbs').append(i)})}
+$('pics').addEventListener('change',e=>addFiles(e.target.files));
+const drop=$('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault()});
+drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+addEventListener('paste',e=>{if(!box.hidden&&mode==='bild'&&e.clipboardData?.files?.length)addFiles(e.clipboardData.files)});
+
+const RULES=`Schreibe das Rezept so um, dass eine 13-Jährige es versteht: kurze Sätze, Du-Form, schwierige Wörter kurz erklären. Kein Gendern, generisches Maskulinum. Einheiten: g, kg, ml, EL, TL, P. (Päckchen). Temperaturen für Ober-/Unterhitze. Erfinde keine Mengen oder Zeiten: fehlt etwas, schreib "Menge laut Originalrezept prüfen". Gefährliche Schritte (Ofen, heißer Herd, scharfe Messer) mit dem Hinweis "Hol dir einen Erwachsenen dazu". Kategorien: Kuchen (Rühr-, Kasten-, Gugelhupf-, Käsekuchen ohne Sahneschichten), Torten (mehrere Schichten, Sahne, Biskuitrollen), Blechkuchen, Kekse & Plätzchen, Kleingebäck (Muffins, Cupcakes, Windbeutel, Macarons, Blätterteig), Hefegebäck (Zopf, Schnecken, Brötchen). Schätze die Schwierigkeit: einfach (Rührteig, wenige Schritte), mittel (Hefe, Kühlen, mehrere Teige), schwer (Biskuit, Brandteig, Torten, Macarons).
+Antworte NUR mit JSON in dieser Form:
+{"ok":true,"n":"Name","l":"einfach|mittel|schwer","kat":"eine Kategorie aus: ${KAT.join(', ')}","m":"Menge · Zeit · Form, z. B. 12 Stück · ca. 45 Minuten · Muffinblech","z":["Zutat mit Menge", "..."],"w":["Schritt 1","..."],"s":"eine Bildform aus: ${SH.join(', ')}","c":"#rrggbb Hauptfarbe des Gebäcks"}
+Ist kein Backrezept erkennbar oder findest du es nicht sicher: {"ok":false,"grund":"kurzer Grund auf Deutsch"}.`;
+
+$('read').addEventListener('click',async()=>{
+  const btn=$('read');let input,opts={modelTier:'default'};
+  if(mode==='bild'){
+    if(!files.length){msg.textContent='Bitte zuerst einen Screenshot auswählen.';return}
+    const lim=await sample.limits?.().catch(()=>({}));
+    if(lim&&lim.images===false){msg.textContent='Bilder kann Claude in dieser Ansicht nicht lesen. Nimm Text oder Link.';return}
+    input='Auf den Bildern ist ein Backrezept zu sehen. Lies es vollständig aus. '+RULES;opts.images=files;
+  }else if(mode==='link'){
+    const u=$('link').value.trim();
+    if(!/^https?:\/\/\S+$/.test(u)){msg.textContent='Bitte einen vollständigen Link einfügen, der mit https:// beginnt.';return}
+    input=`Finde das Backrezept, das unter dieser Adresse steht: ${u}\nSuche nach der Seite und dem Rezepttitel. Nimm nur dieses Rezept, kein ähnliches. `+RULES;
+    const lim=await sample.limits?.().catch(()=>({}));if(lim?.webSearch)opts.webSearch=true;
+  }else{
+    const t=$('raw').value.trim();
+    if(t.length<40){msg.textContent='Bitte den ganzen Rezepttext einfügen.';return}
+    input='Hier ist ein Backrezept:\n"""\n'+t.slice(0,12000)+'\n"""\n'+RULES;
+  }
+  btn.disabled=true;msg.textContent='Claude liest das Rezept … das dauert ein paar Sekunden.';$('check').hidden=true;
+  try{
+    const v=await sample.json(input,opts);
+    if(!v||v.ok===false){msg.textContent='Das hat nicht geklappt: '+(v&&typeof v.grund==='string'?v.grund.slice(0,200):'Kein Rezept erkannt.');return}
+    const r=clean(v,'tmp');
+    if(!r){msg.textContent='Das Rezept war unvollständig. Versuch es mit einem schärferen Screenshot oder dem Text.';return}
+    pending=r;
+    $('e-n').value=r.n;$('e-l').value=r.l;$('e-k').value=r.kat;$('e-m').value=r.m;$('e-z').value=r.z.join('\n');$('e-w').value=r.w.join('\n');
+    $('check').hidden=false;msg.textContent='Fertig. Bitte kurz prüfen, dann speichern.';
+    $('check').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    msg.textContent=e?.code==='rate_limited'?'Gerade zu viele Anfragen. Bitte in ein paar Minuten nochmal.':e?.code==='not_granted'?'Claude darf hier nicht helfen. Erlaube den Zugriff beim nächsten Versuch.':'Das hat nicht geklappt. Bitte nochmal versuchen.';
+  }finally{btn.disabled=false}
+});
+
+$('save').addEventListener('click',async()=>{
+  if(!pending)return;
+  const o={n:$('e-n').value,l:$('e-l').value,kat:$('e-k').value,m:$('e-m').value,z:$('e-z').value.split('\n'),w:$('e-w').value.split('\n'),s:pending.s,c:pending.c};
+  const r=clean(o,'tmp');
+  if(!r){msg.textContent='Name, Einkaufsliste und Schritte dürfen nicht leer sein.';return}
+  const b=$('save');b.disabled=true;msg.textContent='Wird gespeichert …';
+  try{
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    await db.doc('rezepte/'+id).set({n:r.n,l:r.l,kat:r.kat,m:r.m,z:r.z,w:r.w,s:r.s,c:r.c,am:new Date().toISOString()});
+    resetAdd();pending=null;
+    note.textContent='Gespeichert: „'+r.n+'“ steht jetzt unter '+cap(r.l)+' · '+r.kat+'.';
+  }catch(e){msg.textContent='Speichern ging nicht. Vielleicht fehlen dir die Rechte zum Bearbeiten.'}
+  finally{b.disabled=false}
+});
+book.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b||!db)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich löschen? Nochmal tippen';return}
+  b.disabled=true;
+  try{await db.doc('rezepte/'+b.dataset.del.slice(2)).delete()}catch{b.textContent='Löschen ging nicht';b.disabled=false}
+});
+
+/* --- Mein Kuchen: eigene Fotos und Notizen (privat je Person) --- */
+const STATIC=true,LSK='greta-backt-mein-kuchen';
+let mine={},uid=null,assets=null,mineBase=null;const timers={};
+const blobUrl=id=>'/_blob/'+encodeURIComponent(id);
+const photosHtml=rid=>((mine[rid]||{}).f||[]).filter(x=>typeof x==='string').map(a=>`<figure><img src="${a.startsWith('data:image/')?a:blobUrl(a)}" alt="Mein Foto" loading="lazy"><button type="button" data-delph="${esc(a)}">Löschen</button></figure>`).join('');
+function mineBox(r){const m=mine[r.id]||{};return `<div class="mine" data-mine="${esc(r.id)}"><h4>Mein Kuchen</h4><p class="hint">Dein Foto und deine Notizen. Sie werden nur auf diesem Gerät in diesem Browser gespeichert.</p><div class="mph">${photosHtml(r.id)}</div>${assets?'<label class="addph">+ Foto hinzufügen<input type="file" accept="image/*"></label>':''}<textarea maxlength="3000" placeholder="Wie ist er geworden? Was machst du nächstes Mal anders?">${esc(typeof m.n==='string'?m.n:'')}</textarea><p class="ms" role="status"></p></div>`}
+function paintMine(rid){document.querySelectorAll('.mine').forEach(b=>{if(rid&&b.dataset.mine!==rid)return;const id=b.dataset.mine,m=mine[id]||{};b.querySelector('.mph').innerHTML=photosHtml(id);const t=b.querySelector('textarea');if(t&&document.activeElement!==t&&!timers[id])t.value=typeof m.n==='string'?m.n:''})}
+async function saveMine(rid,patch){const cur=mine[rid]||{};const next={f:Array.isArray(cur.f)?cur.f.slice(0,6):[],n:typeof cur.n==='string'?cur.n:'',...patch,am:new Date().toISOString()};mine[rid]=next;if(STATIC){try{localStorage.setItem(LSK,JSON.stringify(mine))}catch(e){throw new Error('voll')}}else await db.doc(mineBase+'/'+rid).set(next)}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,(STATIC?900:1600)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('x')),'image/jpeg',STATIC?.7:.85)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('x'))};im.src=u})}
+async function initMine(){
+  try{const user=await window.claude?.use?.('user');uid=user?await user.id():null}catch{uid=null}
+  if(!db||!uid)return;
+  try{assets=await window.claude.use('assets')}catch{assets=null}
+  mineBase='data/users/'+uid;
+  document.body.classList.add('mineon');renderBook();if(st.cur)show(st.cur,false);
+  db.collection(mineBase).onSnapshot(s=>{const n={};s.docs.forEach(d=>n[d.id]=d.data()||{});mine=n;paintMine()},()=>{});
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const b=t.closest('.mine');if(!b||(!db&&!STATIC))return;const rid=b.dataset.mine,ms=b.querySelector('.ms');ms.textContent='…';clearTimeout(timers[rid]);timers[rid]=setTimeout(async()=>{try{await saveMine(rid,{n:t.value.slice(0,3000)});ms.textContent='Gespeichert'}catch{ms.textContent='Speichern ging nicht'}finally{delete timers[rid]}},1200)});
+document.addEventListener('change',async e=>{const inp=e.target;if(inp.type!=='file'||!inp.closest('.mine'))return;const b=inp.closest('.mine'),rid=b.dataset.mine,ms=b.querySelector('.ms'),f=inp.files&&inp.files[0];inp.value='';if(!f||!assets)return;
+  if(((mine[rid]||{}).f||[]).length>=6){ms.textContent='Höchstens 6 Fotos pro Rezept.';return}
+  ms.textContent='Foto wird hochgeladen …';
+  try{const blob=await shrink(f);const a=await assets.upload(blob);await saveMine(rid,{f:[...((mine[rid]||{}).f||[]),a.id]});paintMine(rid);ms.textContent='Foto gespeichert'}
+  catch(err){ms.textContent=err?.message==='voll'?'Der Speicher im Browser ist voll. Lösche ein altes Foto.':err?.message&&err.code==='unsupported_type'?err.message:'Das Foto ging nicht. Versuch ein anderes Bild.'}});
+document.addEventListener('click',async e=>{const bt=e.target.closest('[data-delph]');if(!bt)return;const b=bt.closest('.mine'),rid=b.dataset.mine,id=bt.dataset.delph;
+  if(bt.dataset.sure!=='1'){bt.dataset.sure='1';bt.textContent='Sicher?';return}
+  bt.disabled=true;try{await saveMine(rid,{f:((mine[rid]||{}).f||[]).filter(x=>x!==id)});paintMine(rid);try{await assets?.delete(id)}catch{}}catch{bt.textContent='Fehler';bt.disabled=false}});
+
+/* --- Frag Claude zu einem Rezept --- */
+const CHAT={};
+const logHtml=id=>(CHAT[id]||[]).map(m=>`<p class="q">${esc(m.q)}</p><p class="a">${esc(m.a||'…')}</p>`).join('');
+function askBox(r){return `<div class="ask" data-ask="${esc(r.id)}"><h4>Frag Claude</h4><p class="hint">Fragen zu diesem Rezept, z. B. „Kann ich die Butter ersetzen?“ oder „Was heißt unterheben?“</p><div class="log">${logHtml(r.id)}</div><form><input type="text" maxlength="400" placeholder="Deine Frage …" aria-label="Frage zu ${esc(r.n)}"><button>Fragen</button></form></div>`}
+const SYS=r=>`Du bist ein freundlicher Backhelfer auf einer Rezeptseite für ein 13-jähriges Mädchen. Antworte auf Deutsch, in Du-Form, kurz (höchstens 5 Sätze oder eine kurze Liste), einfach und ohne Fachwörter. Kein Gendern. Kein Markdown, keine Sternchen.
+Beziehe dich auf dieses Rezept:
+Name: ${r.n}
+Infos: ${r.m}
+Zutaten: ${r.z.join('; ')}
+Schritte: ${r.w.map((w,i)=>(i+1)+'. '+w).join(' ')}
+Regeln: Erfinde nichts. Wenn du unsicher bist, sag es. Bei Ofen, heißem Herd, heißem Zucker oder Messern: sag klar, dass ein Erwachsener helfen soll. Bei Allergien, Unverträglichkeiten oder Gesundheit: rate zur Vorsicht und dazu, die Eltern zu fragen. Bei Fragen, die nichts mit Backen oder diesem Rezept zu tun haben, sag freundlich, dass du hier nur beim Backen hilfst.`;
+document.addEventListener('submit',async e=>{
+  const box=e.target.closest('.ask');if(!box)return;e.preventDefault();
+  const inp=box.querySelector('input'),btn=box.querySelector('button'),q=inp.value.trim();
+  if(!q||!sample)return;
+  const id=box.dataset.ask,r=byId(id);if(!r)return;
+  const hist=(CHAT[id]??=[]);const turn={q,a:''};hist.push(turn);
+  const msgs=[];hist.forEach((m,i)=>{msgs.push({role:'user',content:i===0?SYS(r)+'\n\nFrage: '+m.q:m.q});if(m!==turn)msgs.push({role:'assistant',content:m.a||'-'})});
+  const paint=()=>document.querySelectorAll('.ask').forEach(b=>{if(b.dataset.ask===id)b.querySelector('.log').innerHTML=logHtml(id)});
+  inp.value='';btn.disabled=true;turn.a='Claude denkt nach …';paint();
+  try{
+    const res=await sample(msgs,{modelTier:'default',cache:false,onText:({text})=>{turn.a=text||'Claude denkt nach …';paint()}});
+    turn.a=(res.text||'').trim()||'Dazu habe ich gerade keine Antwort.';
+  }catch(err){
+    turn.a=err?.code==='rate_limited'?'Gerade zu viele Fragen. Versuch es in ein paar Minuten nochmal.':err?.code==='not_granted'?'Claude darf hier gerade nicht antworten. Erlaube den Zugriff beim nächsten Versuch.':'Das hat nicht geklappt. Bitte nochmal versuchen.';
+    if(err?.code==='not_granted'){hist.pop();}
+  }finally{btn.disabled=false;paint();snap()}
+});
+function initLocal(){
+  document.querySelector('.addbar').hidden=true;
+  try{mine=JSON.parse(localStorage.getItem(LSK)||'{}')||{}}catch{mine={}}
+  assets={upload:b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok({id:fr.result});fr.onerror=no;fr.readAsDataURL(b)}),delete:async()=>{}};
+  document.body.classList.add('mineon');
+  fetch('rezepte.json').then(r=>r.json()).then(a=>{extra=(Array.isArray(a)?a:[]).map(o=>clean(o||{},'u-'+o.id)).filter(Boolean).sort((x,y)=>x.n.localeCompare(y.n,'de'));renderBook();if(st.cur)show(st.cur,false)}).catch(()=>{renderBook()});
+}
+function start(d){if(d&&d.lv){st={lv:d.lv,kat:KAT.includes(d.kat)?d.kat:'alle',sk:KAT.includes(d.sk)?d.sk:'alle',cur:typeof d.cur==='string'?d.cur:null,ticks:d.ticks||{}};setLv(st.lv)}chips($('kat'),'kat');renderBook();if(st.cur)show(st.cur,false);view();initLocal()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
