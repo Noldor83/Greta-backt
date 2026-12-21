@@ -25,6 +25,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 nav{background:#fffdfbee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav .wrap{display:flex;gap:4px}
 nav a{display:flex;align-items:center;min-height:52px;padding:0 16px;color:var(--soft);text-decoration:none;font-weight:400;border-bottom:2px solid transparent}
+@media(max-width:560px){nav a{padding:0 10px;font-size:15px}.navbtn{padding:0 10px;font-size:14px}nav .who{display:none}}
+nav .who{margin-left:auto;align-self:center;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbtn{align-self:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc);background:#fff;color:var(--acc2);font-size:15px;flex:none}
+#who:empty+.navbtn{margin-left:auto}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
 header{background:radial-gradient(70% 90% at 90% 0%,#ffd9c4 0,transparent 60%),radial-gradient(60% 80% at 0% 100%,#d6f3e8 0,transparent 60%),radial-gradient(50% 60% at 50% 50%,#ffe6ee 0,transparent 70%),#fffaf6;padding:30px 0 40px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:center}
@@ -47,7 +51,7 @@ header p{margin:10px 0 22px;max-width:60ch;color:var(--soft)}
 #go:hover{background:var(--acc2)}#go:active{transform:scale(.97)}
 [hidden]{display:none!important}
 </style>
-<nav><div class="wrap"><a href="#zufall" data-v="zufall">Zufallsrezept</a><a href="#sammlung" data-v="sammlung">Rezeptsammlung</a></div></nav>
+<nav><div class="wrap"><a href="#zufall" data-v="zufall">Zufallsrezept</a><a href="#sammlung" data-v="sammlung">Rezeptsammlung</a><span class="who" id="who"></span><button type="button" class="navbtn" id="loginBtn">Anmelden</button></div></nav>
 <div id="v-zufall">
 <header>
   <div class="dots"></div>
@@ -133,6 +137,9 @@ details.r .body{padding-top:4px;border-top:1px solid var(--line)}
 .mode{display:flex;gap:6px;margin:12px 0}
 .mode button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--soft)}
 .mode button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--rose)}
+#add .chk{display:flex;gap:10px;align-items:center;margin:16px 0 4px;min-height:44px}
+#add .chk input{width:20px;height:20px;accent-color:var(--acc)}
+#add .addph{margin-top:2px}
 #add input[type=url],#add textarea,#add select,#add input[type=text]{width:100%;font:300 16px/1.5 Jost,sans-serif;color:var(--ink);background:#fffaf7;border:1px solid var(--line);border-radius:12px;padding:12px}
 #add textarea{min-height:120px;resize:vertical}
 #add label.f{display:block;margin:14px 0 6px;color:var(--soft);font-size:15px}
@@ -175,31 +182,73 @@ body.ai .ask{display:block}
   <p class="lead">Alle 15 Rezepte auf einen Blick: 5 einfache, 5 mittlere und 5 schwere. Tipp auf ein Rezept, um Einkaufsliste und Schritte zu öffnen.</p>
   <div class="jump"><a href="#sammlung" data-g="g-einfach">Einfach</a><a href="#sammlung" data-g="g-mittel">Mittel</a><a href="#sammlung" data-g="g-schwer">Schwer</a></div>
   <div class="lv" id="skat" role="group" aria-label="Kategorie" style="margin-top:14px"></div>
-  <div class="addbar"><button class="btn" id="addOpen" disabled>+ Rezept hinzufügen</button><span class="note" id="addNote">Wird geladen …</span></div>
+  <div class="addbar"><button class="btn" id="addOpen" hidden>+ Rezept hinzufügen</button><span class="note" id="addNote">Melde dich an, um Rezepte, Fotos und Kommentare von Greta und ihren Freunden zu sehen.</span></div>
   <div id="add" hidden>
    <h3>Neues Rezept</h3>
-   <p class="note">Schick einen Screenshot, einen Link oder den Text. Claude liest das Rezept aus und schreibt es verständlich um. Du prüfst es, bevor es gespeichert wird.</p>
-   <div class="mode" id="mode"><button data-m="bild" aria-pressed="true">Screenshot</button><button data-m="link" aria-pressed="false">Link</button><button data-m="text" aria-pressed="false">Text</button></div>
-   <div data-p="bild"><label class="drop" id="drop"><input type="file" id="pics" accept="image/*" multiple>Screenshot hier ablegen oder tippen zum Auswählen (bis zu 4 Bilder)</label><div class="thumbs" id="thumbs"></div></div>
-   <div data-p="link" hidden><label class="f" for="link">Link zum Rezept</label><input type="url" id="link" placeholder="https://…"><p class="note">Claude kann Links nicht direkt öffnen, sondern sucht das Rezept im Netz. Das klappt bei bekannten Seiten meist, aber nicht immer. Ein Screenshot ist zuverlässiger.</p></div>
-   <div data-p="text" hidden><label class="f" for="raw">Rezepttext</label><textarea id="raw" placeholder="Rezept hier einfügen"></textarea></div>
-   <div class="row"><button class="btn" id="read">Rezept auslesen</button><button class="btn ghost" id="addClose">Abbrechen</button></div>
+   <p class="note">Tipp dein Rezept ab. Schreib es so, dass jeder es versteht.</p>
+   <label class="f" for="e-n">Name</label><input type="text" id="e-n" maxlength="80">
+   <label class="f" for="e-l">Schwierigkeit</label><select id="e-l"><option value="einfach">Einfach</option><option value="mittel">Mittel</option><option value="schwer">Schwer</option></select>
+   <label class="f" for="e-k">Kategorie</label><select id="e-k"></select>
+   <label class="f" for="e-m">Kurzinfo (Menge · Zeit · Form)</label><input type="text" id="e-m" maxlength="160" placeholder="z. B. 12 Stück · ca. 45 Minuten · Muffinblech">
+   <label class="f" for="e-z">Einkaufsliste (eine Zutat pro Zeile)</label><textarea id="e-z" placeholder="200 g Mehl&#10;2 Eier"></textarea>
+   <label class="f" for="e-w">Schritte (ein Schritt pro Zeile)</label><textarea id="e-w" style="min-height:200px" placeholder="Ofen auf 180 °C vorheizen.&#10;…"></textarea>
+   <label class="chk"><input type="checkbox" id="e-nb"> Ohne Backen</label>
+   <label class="f">Foto (nach Wunsch)</label><label class="addph">+ Foto auswählen<input type="file" accept="image/*" id="e-foto"></label><div class="thumbs" id="e-thumb"></div>
+   <div class="row"><button class="btn" id="save">Speichern</button><button class="btn ghost" id="addClose">Abbrechen</button></div>
    <p id="msg" role="status"></p>
-   <div id="check" hidden>
-    <h3>Prüfen und speichern</h3>
-    <label class="f" for="e-n">Name</label><input type="text" id="e-n">
-    <label class="f" for="e-l">Schwierigkeit</label><select id="e-l"><option value="einfach">Einfach</option><option value="mittel">Mittel</option><option value="schwer">Schwer</option></select>
-    <label class="f" for="e-k">Kategorie</label><select id="e-k"></select>
-    <label class="f" for="e-m">Kurzinfo (Menge · Zeit · Form)</label><input type="text" id="e-m">
-    <label class="f" for="e-z">Einkaufsliste (eine Zutat pro Zeile)</label><textarea id="e-z"></textarea>
-    <label class="f" for="e-w">Schritte (ein Schritt pro Zeile)</label><textarea id="e-w" style="min-height:200px"></textarea>
-    <div class="row"><button class="btn" id="save">Speichern</button></div>
-   </div>
   </div>
   <div id="book"></div>
  </div>
 </section>
 
+<style>
+#auth{position:fixed;inset:0;z-index:20;background:#4a2c2259;display:grid;place-items:center;padding:16px}
+#auth[hidden]{display:none}
+.auth-card{width:min(100%,400px);background:#fff;border-radius:22px;padding:22px;box-shadow:0 20px 60px #4a2c2240;max-height:calc(100vh - 32px);overflow:auto}
+.auth-card h2{font-size:30px;margin-bottom:4px}.auth-card h2 em{font-style:normal;color:var(--acc)}
+.auth-card p{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.auth-tabs{display:flex;gap:6px;margin-bottom:8px}
+.auth-tabs button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--soft)}
+.auth-tabs button[aria-selected=true]{border-color:var(--acc);background:var(--rose);color:var(--ink)}
+.auth-card label{display:block;margin:12px 0 6px;font-size:15px;color:var(--soft)}
+.auth-card input{width:100%;min-height:46px;font:300 16px Jost,sans-serif;color:var(--ink);background:#fffaf7;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.auth-msg{color:var(--acc2)!important;min-height:1.2em}
+.auth-row{display:flex;gap:8px;margin-top:6px}.auth-row .btn{flex:1}
+.cm{display:grid;gap:10px;margin-bottom:12px}
+.cm article{background:#fff;border-radius:14px;padding:10px 12px}
+.cm header{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft)}
+.cm header b{color:#2b8a66;font-weight:500}
+.cm p{margin:6px 0 0;white-space:pre-wrap}
+.cm img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin-top:8px;background:var(--rose)}
+.cm .x{min-height:36px;border:0;background:none;color:var(--acc2);font-size:13px;padding:0 4px}
+.cmf{display:grid;gap:8px}
+.cmf .row{margin-top:0;align-items:center}
+.lock{color:var(--soft);font-size:15px;margin:0}
+.by{font-size:14px;color:var(--soft);margin:-14px 0 18px}
+.privat{margin-top:14px}
+.privat label{font-size:14px;color:var(--soft);display:block;margin-bottom:6px}
+</style>
+<div id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-h">
+ <div class="auth-card">
+  <h2 id="auth-h">Greta <em>backt!</em></h2>
+  <p>Melde dich mit deinem Konto von Gretas Update an. Dann siehst du Rezepte, Fotos und Kommentare von Greta und ihren Freunden.</p>
+  <div class="auth-tabs" role="tablist"><button type="button" id="tab-login" aria-selected="true">Anmelden</button><button type="button" id="tab-reg" aria-selected="false">Neu hier</button></div>
+  <form id="auth-form" autocomplete="on">
+   <label for="a-name">Name</label><input id="a-name" name="username" autocomplete="username" maxlength="24" placeholder="z. B. Greta" autocapitalize="words" spellcheck="false" required>
+   <label for="a-pw">Passwort</label><input id="a-pw" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="mindestens 6 Zeichen" required>
+   <div id="reg-extra" hidden>
+    <label for="a-pw2">Passwort wiederholen</label><input id="a-pw2" type="password" autocomplete="new-password" minlength="6">
+    <label for="a-code">Klassen-Code</label><input id="a-code" autocomplete="off" maxlength="40" placeholder="bekommst du von Greta" spellcheck="false">
+   </div>
+   <p class="auth-msg" id="auth-msg" role="alert"></p>
+   <div class="auth-row"><button class="btn" type="submit" id="auth-submit">Anmelden</button><button class="btn ghost" type="button" id="auth-close">Abbrechen</button></div>
+  </form>
+  <p>Passwort vergessen? Sag Gretas Papa Bescheid. Gespeichert werden nur dein Name, deine Rezepte, Fotos und Kommentare. Sehen können sie nur angemeldete Mitglieder.</p>
+ </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
 const R=[
@@ -265,8 +314,9 @@ puff:r=>[[100,170],[200,170],[150,125]].map(([x,y])=>`<ellipse cx="${x}" cy="${y
 swiss:r=>`<rect x="70" y="130" width="160" height="90" rx="45" fill="${r.c}"/><circle cx="215" cy="175" r="45" fill="${r.c}"/><path d="M215 175 m0 0 a6 6 0 0 1 12 0 a16 16 0 0 1 -32 0 a26 26 0 0 1 52 0 a36 36 0 0 1 -72 0" stroke="#fff" stroke-width="9" fill="none"/><circle cx="200" cy="160" r="5" fill="#e03150"/><circle cx="228" cy="188" r="5" fill="#e03150"/>`,
 macaron:r=>[[100,175,r.c],[200,175,'#c9a7e8'],[150,125,'#9fdcb5']].map(([x,y,g])=>`<ellipse cx="${x}" cy="${y+14}" rx="44" ry="16" fill="${g}"/><rect x="${x-40}" y="${y-2}" width="80" height="12" rx="6" fill="#4a2618"/><ellipse cx="${x}" cy="${y-6}" rx="44" ry="20" fill="${g}"/>`).join('')
 };
+const FOTO={},PX='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 const PH=Object.fromEntries(Array.from({length:15},(_,i)=>'b'+i).map(k=>[k,'img/'+k+'.jpg']));
-const pic=r=>(r.f||PH[r.id])?`<img src="${r.f||PH[r.id]}" alt="Foto: ${r.n}" loading="lazy">`:`<svg viewBox="0 0 300 260" role="img" aria-label="Zeichnung: ${r.n}">${plate}${D[r.s](r)}</svg>`;
+const pic=r=>r.fid?`<img data-fid="${esc(r.fid)}" src="${FOTO[r.fid]||PX}" alt="Foto: ${esc(r.n)}" loading="lazy">`:(r.f||PH[r.id])?`<img src="${r.f||PH[r.id]}" alt="Foto: ${r.n}" loading="lazy">`:`<svg viewBox="0 0 300 260" role="img" aria-label="Zeichnung: ${r.n}">${plate}${D[r.s](r)}</svg>`;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -275,16 +325,16 @@ const LV=['einfach','mittel','schwer'],SH=Object.keys(D);
 const KAT=['Kuchen','Torten','Blechkuchen','Kekse & Plätzchen','Kleingebäck','Hefegebäck'];
 const KB=[4,0,3,0,4,0,2,3,5,1,5,4,1,1,4];
 R.forEach((r,i)=>{r.id='b'+i;r.kat=KAT[KB[i]]});
-let extra=[],db=null,pending=null;
-const all=()=>R.concat(extra);
+let extra=[],member=[],db=null;
+const all=()=>R.concat(extra,member);
 const byId=id=>all().find(r=>r.id===id);
 let st={lv:'alle',kat:'alle',sk:'alle',cur:null,ticks:{}};
 const chips=(el,key)=>{el.innerHTML=['alle',...KAT].map(k=>`<button data-k="${esc(k)}" aria-pressed="${st[key]===k}">${k==='alle'?'Alle Kategorien':esc(k)}</button>`).join('')};
 $('e-k').innerHTML=KAT.map(k=>`<option>${esc(k)}</option>`).join('');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const parts=(r,head)=>{const t=st.ticks[r.id]||[];return `${head?`<span class="tag t-${r.l}">${cap(r.l)}</span><span class="tag k">${esc(r.kat)}</span>${r.nb?'<span class="tag nb">Ohne Backen</span>':''}<h2>${esc(r.n)}</h2>`:''}<p class="meta">${head?'':esc(r.kat)+' · '}${esc(r.m)}</p>
+const parts=(r,head)=>{const t=st.ticks[r.id]||[];return `${head?`<span class="tag t-${r.l}">${cap(r.l)}</span><span class="tag k">${esc(r.kat)}</span>${r.nb?'<span class="tag nb">Ohne Backen</span>':''}<h2>${esc(r.n)}</h2>`:''}<p class="meta">${head?'':esc(r.kat)+' · '}${esc(r.m)}</p>${r.by?`<p class="by">Rezept von ${esc(r.by)}</p>`:''}
   <h3>Einkaufsliste</h3><ul class="shop" data-i="${esc(r.id)}">${r.z.map((z,j)=>`<li><label><input type="checkbox" data-j="${j}"${t[j]?' checked':''}><span>${esc(z)}</span></label></li>`).join('')}</ul>
-  <h3>So geht's</h3><ol class="st">${r.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>${mineBox(r)}${askBox(r)}${r.x&&db?`<button class="del" data-del="${esc(r.id)}">Rezept löschen</button>`:''}`};
+  <h3>So geht's</h3><ol class="st">${r.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>${commBox(r)}${r.m_&&me&&(r.uid===me.uid||me.admin)?`<button class="del" data-del="${esc(r.id)}">Rezept löschen</button>`:''}`};
 const snap=()=>window.claude?.hot?.snapshot?.(()=>st);
 
 function show(id,anim){
@@ -296,7 +346,7 @@ const G={einfach:'Diese Rezepte klappen auch beim allerersten Mal.',mittel:'Hier
 function renderBook(){
   const open=[...book.querySelectorAll('details[open]')].map(d=>d.dataset.id);
   let k=0;
-  book.innerHTML=LV.map(g=>`<div class="grp" id="g-${g}"><h2>${cap(g)}</h2><p>${G[g]}</p>${(x=>x.length?x:[null])(all().filter(r=>r.l===g&&(st.sk==='alle'||r.kat===st.sk))).map(r=>!r?'<p class="none">Keine Rezepte in dieser Kategorie.</p>':`<details class="r" data-id="${esc(r.id)}"${open.includes(r.id)?' open':''}><summary>${pic(r)}<span>${esc(r.n)}${r.x?'<b class="new">neu</b>':''}${r.nb?'<b class="new nbb">ohne Backen</b>':''}</span><i>+</i></summary><div class="body">${parts(r,0)}</div></details>`).join('')}</div>`).join('');
+  book.innerHTML=LV.map(g=>`<div class="grp" id="g-${g}"><h2>${cap(g)}</h2><p>${G[g]}</p>${(x=>x.length?x:[null])(all().filter(r=>r.l===g&&(st.sk==='alle'||r.kat===st.sk))).map(r=>!r?'<p class="none">Keine Rezepte in dieser Kategorie.</p>':`<details class="r" data-id="${esc(r.id)}"${open.includes(r.id)?' open':''}><summary>${pic(r)}<span>${esc(r.n)}${r.m_&&r.by?`<b class="new">von ${esc(r.by)}</b>`:''}${r.nb?'<b class="new nbb">ohne Backen</b>':''}</span><i>+</i></summary><div class="body">${parts(r,0)}</div></details>`).join('')}</div>`).join('');
   chips($('skat'),'sk');
 }
 function view(){const v=location.hash==='#sammlung'?'sammlung':'zufall';$('v-zufall').hidden=v!=='zufall';$('v-sammlung').hidden=v!=='sammlung';document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
@@ -321,159 +371,112 @@ addEventListener('claude:export',e=>e.detail.setRows('#book',all().map(r=>({Reze
 const str=(v,n)=>typeof v==='string'?v.slice(0,n).trim():'';
 const arr=(v,n)=>Array.isArray(v)?v.map(x=>str(x,400)).filter(Boolean).slice(0,n):[];
 function clean(o,id){
-  const r={id,x:1,n:str(o.n,80),l:LV.includes(o.l)?o.l:'mittel',kat:KAT.includes(o.kat)?o.kat:'Kuchen',m:str(o.m,160),z:arr(o.z,40),w:arr(o.w,30),s:SH.includes(o.s)?o.s:'muffin',c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#c98a4b',f:/^img\/u-[a-z0-9-]+\.jpg$/.test(o.foto)?o.foto:null,nb:o.nb===true};
+  const r={id,x:1,n:str(o.n,80),l:LV.includes(o.l)?o.l:'mittel',kat:KAT.includes(o.kat)?o.kat:'Kuchen',m:str(o.m,160),z:arr(o.z,40),w:arr(o.w,30),s:SH.includes(o.s)?o.s:'muffin',c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#c98a4b',f:/^img\/u-[a-z0-9-]+\.jpg$/.test(o.foto)?o.foto:null,nb:o.nb===true,fid:typeof o.fid==='string'&&/^[A-Za-z0-9_-]{6,40}$/.test(o.fid)?o.fid:null};
   if(r.s==='cake'){r.t='#c98a4b';r.k=0}
   if(r.s==='loaf')r.t=null;
   return r.n&&r.z.length&&r.w.length?r:null;
 }
-const note=$('addNote'),openBtn=$('addOpen'),box=$('add'),msg=$('msg');
-let sample=null,mode='bild',files=[];
-async function initShared(){
-  const t=setTimeout(()=>{if(!db)note.textContent='Eigene Rezepte sind gerade nicht erreichbar.'},10000);
-  try{db=await window.claude?.use?.('db')}catch{db=null}
-  clearTimeout(t);
-  if(!db){note.textContent='Zum Hinzufügen eigener Rezepte musst du bei Claude angemeldet sein.';return}
-  try{sample=await window.claude.use('sample')}catch{sample=null}
-  openBtn.disabled=!sample;
-  document.body.classList.toggle('ai',!!sample);
-  note.textContent=sample?'Eigene Rezepte sind für alle sichtbar, die diese Seite öffnen.':'Rezepte auslesen ist in dieser Ansicht nicht verfügbar.';
-  db.collection('rezepte').onSnapshot(s=>{
-    extra=s.docs.map(d=>clean(d.data()||{},'u-'+d.id)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n,'de'));
-    renderBook();
-  },()=>{note.textContent='Eigene Rezepte konnten nicht geladen werden.'});
-}
-openBtn.addEventListener('click',()=>{box.hidden=false;openBtn.hidden=true;box.scrollIntoView({behavior:'smooth',block:'start'})});
-$('addClose').addEventListener('click',resetAdd);
-function resetAdd(){box.hidden=true;openBtn.hidden=false;files=[];$('thumbs').innerHTML='';$('pics').value='';$('link').value='';$('raw').value='';$('check').hidden=true;msg.textContent=''}
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));box.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==mode)});
-function addFiles(list){files=[...files,...[...list].filter(f=>f.type.startsWith('image/'))].slice(0,4);$('thumbs').innerHTML='';files.forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);i.alt='Screenshot';$('thumbs').append(i)})}
-$('pics').addEventListener('change',e=>addFiles(e.target.files));
-const drop=$('drop');
-drop.addEventListener('dragover',e=>{e.preventDefault()});
-drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
-addEventListener('paste',e=>{if(!box.hidden&&mode==='bild'&&e.clipboardData?.files?.length)addFiles(e.clipboardData.files)});
+/* --- Gemeinschaft: Anmeldung wie bei Gretas Update, Rezepte von Mitgliedern, Gebacken! --- */
+const FBC={apiKey:"AIzaSyB4M8xgylHDsjPvpQ6fU9RuelfdQCx00XY",authDomain:"gretas-update.firebaseapp.com",projectId:"gretas-update",storageBucket:"gretas-update.firebasestorage.app",messagingSenderId:"418813230443",appId:"1:418813230443:web:43de439f6bd52c196e202e"};
+const DOMAIN="gretas-update.app",ADMIN="papa";
+const slug=n=>String(n||"").trim().toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"").slice(0,30);
+const mail=n=>slug(n)+"@"+DOMAIN;
+const ERR={"auth/invalid-credential":"Name oder Passwort stimmt nicht.","auth/wrong-password":"Name oder Passwort stimmt nicht.","auth/user-not-found":"Diesen Namen gibt es noch nicht. Tippe auf „Neu hier“.","auth/email-already-in-use":"Diesen Namen gibt es schon. Bitte einen anderen wählen.","auth/weak-password":"Das Passwort braucht mindestens 6 Zeichen.","auth/too-many-requests":"Zu viele Versuche. Bitte kurz warten.","auth/network-request-failed":"Keine Internetverbindung.","badcode":"Der Klassen-Code stimmt nicht."};
+let auth=null,fs=null,me=null,COMM={},PRIV={},authMode='login',busy=false,registering=false,unsubs=[];
+const TS=()=>firebase.firestore.FieldValue.serverTimestamp();
+const when=t=>{try{const d=t&&t.toDate?t.toDate():null;return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'}):''}catch{return ''}};
 
-const RULES=`Schreibe das Rezept so um, dass eine 13-Jährige es versteht: kurze Sätze, Du-Form, schwierige Wörter kurz erklären. Kein Gendern, generisches Maskulinum. Einheiten: g, kg, ml, EL, TL, P. (Päckchen). Temperaturen für Ober-/Unterhitze. Erfinde keine Mengen oder Zeiten: fehlt etwas, schreib "Menge laut Originalrezept prüfen". Gefährliche Schritte (Ofen, heißer Herd, scharfe Messer) mit dem Hinweis "Hol dir einen Erwachsenen dazu". Kategorien: Kuchen (Rühr-, Kasten-, Gugelhupf-, Käsekuchen ohne Sahneschichten), Torten (mehrere Schichten, Sahne, Biskuitrollen), Blechkuchen, Kekse & Plätzchen, Kleingebäck (Muffins, Cupcakes, Windbeutel, Macarons, Blätterteig), Hefegebäck (Zopf, Schnecken, Brötchen). Schätze die Schwierigkeit: einfach (Rührteig, wenige Schritte), mittel (Hefe, Kühlen, mehrere Teige), schwer (Biskuit, Brandteig, Torten, Macarons).
-Antworte NUR mit JSON in dieser Form:
-{"ok":true,"n":"Name","l":"einfach|mittel|schwer","kat":"eine Kategorie aus: ${KAT.join(', ')}","m":"Menge · Zeit · Form, z. B. 12 Stück · ca. 45 Minuten · Muffinblech","z":["Zutat mit Menge", "..."],"w":["Schritt 1","..."],"s":"eine Bildform aus: ${SH.join(', ')}","c":"#rrggbb Hauptfarbe des Gebäcks"}
-Ist kein Backrezept erkennbar oder findest du es nicht sicher: {"ok":false,"grund":"kurzer Grund auf Deutsch"}.`;
+function commBox(r){
+  if(!me)return `<div class="mine" data-comm="${esc(r.id)}"><h4>Gebacken!</h4><p class="lock">Melde dich an, um Fotos und Kommentare zu diesem Rezept zu sehen und selbst eins zu posten.</p></div>`;
+  return `<div class="mine" data-comm="${esc(r.id)}"><h4>Gebacken!</h4><p class="hint">Zeig dein Ergebnis und schreib, wie es geworden ist. Alle Mitglieder sehen es.</p><div class="cm">${commList(r.id)}</div>
+  <div class="cmf"><textarea maxlength="1000" placeholder="Wie ist er geworden?"></textarea><div class="row"><label class="addph">+ Foto<input type="file" accept="image/*"></label><button type="button" class="btn" data-post>Posten</button></div><div class="thumbs"></div><p class="ms" role="status"></p></div>
+  <div class="privat"><label>Meine Notiz (nur für mich)</label><textarea data-priv maxlength="3000" placeholder="Was mache ich nächstes Mal anders?">${esc(PRIV[r.id]||'')}</textarea></div></div>`}
+function commList(rid){const l=(COMM[rid]||[]);if(!l.length)return '';return l.map(c=>`<article><header><span><b>${esc(c.name||'?')}</b> · ${esc(when(c.t))}</span>${me&&(c.uid===me.uid||me.admin)?`<button type="button" class="x" data-delc="${esc(c.id)}">Löschen</button>`:''}</header>${c.text?`<p>${esc(c.text)}</p>`:''}${c.fid?`<img data-fid="${esc(c.fid)}" src="${FOTO[c.fid]||PX}" alt="Foto von ${esc(c.name||'')}" loading="lazy">`:''}</article>`).join('')}
+function paintComm(){document.querySelectorAll('[data-comm]').forEach(b=>{const l=b.querySelector('.cm');if(l)l.innerHTML=commList(b.dataset.comm)});loadFotos()}
+const pending={};
+function loadFotos(){if(!fs)return;document.querySelectorAll('img[data-fid]').forEach(im=>{const id=im.dataset.fid;if(FOTO[id]){if(im.src!==FOTO[id])im.src=FOTO[id];return}if(pending[id])return;pending[id]=1;fs.doc('backt_fotos/'+id).get().then(d=>{const v=d.exists?d.data().d:'';if(typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')){FOTO[id]=v;document.querySelectorAll(`img[data-fid="${id}"]`).forEach(x=>x.src=v)}}).catch(()=>{}).finally(()=>{delete pending[id]})})}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.72,d=c.toDataURL('image/jpeg',q);while(d.length>700000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length>880000?no(new Error('gross')):ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('x'))};im.src=u})}
+async function saveFoto(dataUrl){const ref=fs.collection('backt_fotos').doc();await ref.set({d:dataUrl,uid:me.uid,t:TS()});FOTO[ref.id]=dataUrl;return ref.id}
+function rerender(){renderBook();if(st.cur)show(st.cur,false);loadFotos()}
 
-$('read').addEventListener('click',async()=>{
-  const btn=$('read');let input,opts={modelTier:'default'};
-  if(mode==='bild'){
-    if(!files.length){msg.textContent='Bitte zuerst einen Screenshot auswählen.';return}
-    const lim=await sample.limits?.().catch(()=>({}));
-    if(lim&&lim.images===false){msg.textContent='Bilder kann Claude in dieser Ansicht nicht lesen. Nimm Text oder Link.';return}
-    input='Auf den Bildern ist ein Backrezept zu sehen. Lies es vollständig aus. '+RULES;opts.images=files;
-  }else if(mode==='link'){
-    const u=$('link').value.trim();
-    if(!/^https?:\/\/\S+$/.test(u)){msg.textContent='Bitte einen vollständigen Link einfügen, der mit https:// beginnt.';return}
-    input=`Finde das Backrezept, das unter dieser Adresse steht: ${u}\nSuche nach der Seite und dem Rezepttitel. Nimm nur dieses Rezept, kein ähnliches. `+RULES;
-    const lim=await sample.limits?.().catch(()=>({}));if(lim?.webSearch)opts.webSearch=true;
-  }else{
-    const t=$('raw').value.trim();
-    if(t.length<40){msg.textContent='Bitte den ganzen Rezepttext einfügen.';return}
-    input='Hier ist ein Backrezept:\n"""\n'+t.slice(0,12000)+'\n"""\n'+RULES;
-  }
-  btn.disabled=true;msg.textContent='Claude liest das Rezept … das dauert ein paar Sekunden.';$('check').hidden=true;
-  try{
-    const v=await sample.json(input,opts);
-    if(!v||v.ok===false){msg.textContent='Das hat nicht geklappt: '+(v&&typeof v.grund==='string'?v.grund.slice(0,200):'Kein Rezept erkannt.');return}
-    const r=clean(v,'tmp');
-    if(!r){msg.textContent='Das Rezept war unvollständig. Versuch es mit einem schärferen Screenshot oder dem Text.';return}
-    pending=r;
-    $('e-n').value=r.n;$('e-l').value=r.l;$('e-k').value=r.kat;$('e-m').value=r.m;$('e-z').value=r.z.join('\n');$('e-w').value=r.w.join('\n');
-    $('check').hidden=false;msg.textContent='Fertig. Bitte kurz prüfen, dann speichern.';
-    $('check').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){
-    msg.textContent=e?.code==='rate_limited'?'Gerade zu viele Anfragen. Bitte in ein paar Minuten nochmal.':e?.code==='not_granted'?'Claude darf hier nicht helfen. Erlaube den Zugriff beim nächsten Versuch.':'Das hat nicht geklappt. Bitte nochmal versuchen.';
-  }finally{btn.disabled=false}
-});
+/* Anmeldung */
+const authBox=$('auth');
+function setAuthMode(m){authMode=m;$('tab-login').setAttribute('aria-selected',m==='login');$('tab-reg').setAttribute('aria-selected',m==='reg');$('reg-extra').hidden=m!=='reg';$('auth-submit').textContent=m==='reg'?'Konto anlegen':'Anmelden';$('a-pw').autocomplete=m==='reg'?'new-password':'current-password';$('auth-msg').textContent=''}
+$('tab-login').onclick=()=>setAuthMode('login');$('tab-reg').onclick=()=>setAuthMode('reg');
+$('auth-close').onclick=()=>{authBox.hidden=true};
+$('loginBtn').onclick=async()=>{if(!auth){note.textContent='Anmelden geht gerade nicht. Prüf die Internetverbindung.';return}if(me){try{await auth.signOut()}catch{}return}authBox.hidden=false;$('a-name').focus()};
+const amsg=t=>{$('auth-msg').textContent=t};
+$('auth-form').onsubmit=async e=>{e.preventDefault();if(busy||!auth)return;const name=$('a-name').value.trim(),pw=$('a-pw').value;
+  if(!slug(name)){amsg('Bitte einen Namen eingeben (Buchstaben oder Zahlen).');return}
+  if(pw.length<6){amsg(ERR['auth/weak-password']);return}
+  busy=true;$('auth-submit').disabled=true;amsg('');
+  try{if(authMode==='login'){await auth.signInWithEmailAndPassword(mail(name),pw)}
+    else{if(pw!==$('a-pw2').value)throw {message:'Die Passwörter sind nicht gleich.'};registering=true;
+      const cred=await auth.createUserWithEmailAndPassword(mail(name),pw);
+      try{await fs.doc('profiles/'+cred.user.uid).set({name:name.slice(0,24),code:$('a-code').value.trim(),created:TS()})}
+      catch(err){try{await cred.user.delete()}catch{}registering=false;throw {code:'badcode'}}
+      registering=false;await bootUser(cred.user)}
+  }catch(err){registering=false;amsg(ERR[err.code]||err.message||'Das hat nicht geklappt.')}
+  finally{busy=false;$('auth-submit').disabled=false}};
 
-$('save').addEventListener('click',async()=>{
-  if(!pending)return;
-  const o={n:$('e-n').value,l:$('e-l').value,kat:$('e-k').value,m:$('e-m').value,z:$('e-z').value.split('\n'),w:$('e-w').value.split('\n'),s:pending.s,c:pending.c};
-  const r=clean(o,'tmp');
+async function bootUser(u){
+  const prof=await fs.doc('profiles/'+u.uid).get();
+  if(!prof.exists){await auth.signOut();authBox.hidden=false;amsg('Dieses Konto ist nicht freigeschaltet. Bitte neu registrieren.');return}
+  const name=String((prof.data()||{}).name||'?').slice(0,24);
+  me={uid:u.uid,name,admin:slug(name)===ADMIN};authBox.hidden=true;
+  $('who').textContent=name;$('loginBtn').textContent='Abmelden';
+  openBtn.hidden=false;note.textContent='Eigene Rezepte, Fotos und Kommentare sehen alle Mitglieder.';
+  document.body.classList.add('mineon');
+  try{const p=await fs.doc('backt_privat/'+u.uid).get();PRIV=(p.exists&&p.data().notes)||{}}catch{PRIV={}}
+  unsubs.push(fs.collection('backt_rezepte').onSnapshot(sn=>{member=sn.docs.map(d=>{const o=d.data()||{};const r=clean(o,'m-'+d.id);if(!r)return null;r.m_=1;r.dbid=d.id;r.uid=o.uid;r.by=typeof o.name==='string'?o.name.slice(0,24):'';return r}).filter(Boolean);rerender()},()=>{note.textContent='Rezepte der Mitglieder konnten nicht geladen werden.'}));
+  unsubs.push(fs.collection('backt_kommentare').onSnapshot(sn=>{const c={};sn.docs.forEach(d=>{const o=d.data()||{};if(typeof o.rid!=='string')return;(c[o.rid]??=[]).push({id:d.id,uid:o.uid,name:typeof o.name==='string'?o.name:'',text:typeof o.text==='string'?o.text:'',fid:typeof o.fid==='string'?o.fid:null,t:o.t})});Object.values(c).forEach(l=>l.sort((a,b)=>((b.t&&b.t.seconds)||9e9)-((a.t&&a.t.seconds)||9e9)));COMM=c;paintComm()},()=>{}));
+  rerender()}
+function logout(){me=null;member=[];COMM={};PRIV={};unsubs.forEach(f=>{try{f()}catch{}});unsubs=[];$('who').textContent='';$('loginBtn').textContent='Anmelden';openBtn.hidden=true;box.hidden=true;note.textContent='Melde dich an, um Rezepte, Fotos und Kommentare von Greta und ihren Freunden zu sehen.';rerender()}
+
+/* Rezept hinzufügen (Formular) */
+const note=$('addNote'),openBtn=$('addOpen'),box=$('add'),msg=$('msg');let newFoto=null;
+$('e-k').innerHTML=KAT.map(k=>`<option>${esc(k)}</option>`).join('');
+openBtn.onclick=()=>{box.hidden=false;openBtn.hidden=true;box.scrollIntoView({behavior:'smooth',block:'start'})};
+function resetAdd(){box.hidden=true;openBtn.hidden=!me;['e-n','e-m','e-z','e-w'].forEach(i=>$(i).value='');$('e-nb').checked=false;$('e-thumb').innerHTML='';newFoto=null;msg.textContent=''}
+$('addClose').onclick=resetAdd;
+$('e-foto').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;msg.textContent='Foto wird vorbereitet …';try{newFoto=await shrink(f);$('e-thumb').innerHTML='';const i=document.createElement('img');i.src=newFoto;i.alt='Vorschau';$('e-thumb').append(i);msg.textContent=''}catch{msg.textContent='Das Foto ging nicht. Versuch ein anderes Bild.'}};
+$('save').onclick=async()=>{if(!me||!fs)return;
+  const r=clean({n:$('e-n').value,l:$('e-l').value,kat:$('e-k').value,m:$('e-m').value,z:$('e-z').value.split('\n'),w:$('e-w').value.split('\n'),nb:$('e-nb').checked,s:'cake'},'x');
   if(!r){msg.textContent='Name, Einkaufsliste und Schritte dürfen nicht leer sein.';return}
   const b=$('save');b.disabled=true;msg.textContent='Wird gespeichert …';
-  try{
-    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-    await db.doc('rezepte/'+id).set({n:r.n,l:r.l,kat:r.kat,m:r.m,z:r.z,w:r.w,s:r.s,c:r.c,am:new Date().toISOString()});
-    resetAdd();pending=null;
-    note.textContent='Gespeichert: „'+r.n+'“ steht jetzt unter '+cap(r.l)+' · '+r.kat+'.';
-  }catch(e){msg.textContent='Speichern ging nicht. Vielleicht fehlen dir die Rechte zum Bearbeiten.'}
-  finally{b.disabled=false}
-});
-book.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-del]');if(!b||!db)return;
-  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich löschen? Nochmal tippen';return}
-  b.disabled=true;
-  try{await db.doc('rezepte/'+b.dataset.del.slice(2)).delete()}catch{b.textContent='Löschen ging nicht';b.disabled=false}
-});
+  try{const doc={n:r.n,l:r.l,kat:r.kat,m:r.m,z:r.z,w:r.w,nb:r.nb,s:'cake',c:'#e0a85a',uid:me.uid,name:me.name,t:TS()};
+    if(newFoto)doc.fid=await saveFoto(newFoto);
+    await fs.collection('backt_rezepte').add(doc);resetAdd();note.textContent='Gespeichert: „'+r.n+'“ steht jetzt unter '+cap(r.l)+' · '+r.kat+'.'}
+  catch(err){msg.textContent='Speichern ging nicht ('+(err.code||'Fehler')+').'}finally{b.disabled=false}};
 
-/* --- Mein Kuchen: eigene Fotos und Notizen (privat je Person) --- */
-const STATIC=true,LSK='greta-backt-mein-kuchen';
-let mine={},uid=null,assets=null,mineBase=null;const timers={};
-const blobUrl=id=>'/_blob/'+encodeURIComponent(id);
-const photosHtml=rid=>((mine[rid]||{}).f||[]).filter(x=>typeof x==='string').map(a=>`<figure><img src="${a.startsWith('data:image/')?a:blobUrl(a)}" alt="Mein Foto" loading="lazy"><button type="button" data-delph="${esc(a)}">Löschen</button></figure>`).join('');
-function mineBox(r){const m=mine[r.id]||{};return `<div class="mine" data-mine="${esc(r.id)}"><h4>Mein Kuchen</h4><p class="hint">Dein Foto und deine Notizen. Sie werden nur auf diesem Gerät in diesem Browser gespeichert.</p><div class="mph">${photosHtml(r.id)}</div>${assets?'<label class="addph">+ Foto hinzufügen<input type="file" accept="image/*"></label>':''}<textarea maxlength="3000" placeholder="Wie ist er geworden? Was machst du nächstes Mal anders?">${esc(typeof m.n==='string'?m.n:'')}</textarea><p class="ms" role="status"></p></div>`}
-function paintMine(rid){document.querySelectorAll('.mine').forEach(b=>{if(rid&&b.dataset.mine!==rid)return;const id=b.dataset.mine,m=mine[id]||{};b.querySelector('.mph').innerHTML=photosHtml(id);const t=b.querySelector('textarea');if(t&&document.activeElement!==t&&!timers[id])t.value=typeof m.n==='string'?m.n:''})}
-async function saveMine(rid,patch){const cur=mine[rid]||{};const next={f:Array.isArray(cur.f)?cur.f.slice(0,6):[],n:typeof cur.n==='string'?cur.n:'',...patch,am:new Date().toISOString()};mine[rid]=next;if(STATIC){try{localStorage.setItem(LSK,JSON.stringify(mine))}catch(e){throw new Error('voll')}}else await db.doc(mineBase+'/'+rid).set(next)}
-function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,(STATIC?900:1600)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('x')),'image/jpeg',STATIC?.7:.85)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('x'))};im.src=u})}
-async function initMine(){
-  try{const user=await window.claude?.use?.('user');uid=user?await user.id():null}catch{uid=null}
-  if(!db||!uid)return;
-  try{assets=await window.claude.use('assets')}catch{assets=null}
-  mineBase='data/users/'+uid;
-  document.body.classList.add('mineon');renderBook();if(st.cur)show(st.cur,false);
-  db.collection(mineBase).onSnapshot(s=>{const n={};s.docs.forEach(d=>n[d.id]=d.data()||{});mine=n;paintMine()},()=>{});
-}
-document.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const b=t.closest('.mine');if(!b||(!db&&!STATIC))return;const rid=b.dataset.mine,ms=b.querySelector('.ms');ms.textContent='…';clearTimeout(timers[rid]);timers[rid]=setTimeout(async()=>{try{await saveMine(rid,{n:t.value.slice(0,3000)});ms.textContent='Gespeichert'}catch{ms.textContent='Speichern ging nicht'}finally{delete timers[rid]}},1200)});
-document.addEventListener('change',async e=>{const inp=e.target;if(inp.type!=='file'||!inp.closest('.mine'))return;const b=inp.closest('.mine'),rid=b.dataset.mine,ms=b.querySelector('.ms'),f=inp.files&&inp.files[0];inp.value='';if(!f||!assets)return;
-  if(((mine[rid]||{}).f||[]).length>=6){ms.textContent='Höchstens 6 Fotos pro Rezept.';return}
-  ms.textContent='Foto wird hochgeladen …';
-  try{const blob=await shrink(f);const a=await assets.upload(blob);await saveMine(rid,{f:[...((mine[rid]||{}).f||[]),a.id]});paintMine(rid);ms.textContent='Foto gespeichert'}
-  catch(err){ms.textContent=err?.message==='voll'?'Der Speicher im Browser ist voll. Lösche ein altes Foto.':err?.message&&err.code==='unsupported_type'?err.message:'Das Foto ging nicht. Versuch ein anderes Bild.'}});
-document.addEventListener('click',async e=>{const bt=e.target.closest('[data-delph]');if(!bt)return;const b=bt.closest('.mine'),rid=b.dataset.mine,id=bt.dataset.delph;
-  if(bt.dataset.sure!=='1'){bt.dataset.sure='1';bt.textContent='Sicher?';return}
-  bt.disabled=true;try{await saveMine(rid,{f:((mine[rid]||{}).f||[]).filter(x=>x!==id)});paintMine(rid);try{await assets?.delete(id)}catch{}}catch{bt.textContent='Fehler';bt.disabled=false}});
-
-/* --- Frag Claude zu einem Rezept --- */
-const CHAT={};
-const logHtml=id=>(CHAT[id]||[]).map(m=>`<p class="q">${esc(m.q)}</p><p class="a">${esc(m.a||'…')}</p>`).join('');
-function askBox(r){return `<div class="ask" data-ask="${esc(r.id)}"><h4>Frag Claude</h4><p class="hint">Fragen zu diesem Rezept, z. B. „Kann ich die Butter ersetzen?“ oder „Was heißt unterheben?“</p><div class="log">${logHtml(r.id)}</div><form><input type="text" maxlength="400" placeholder="Deine Frage …" aria-label="Frage zu ${esc(r.n)}"><button>Fragen</button></form></div>`}
-const SYS=r=>`Du bist ein freundlicher Backhelfer auf einer Rezeptseite für ein 13-jähriges Mädchen. Antworte auf Deutsch, in Du-Form, kurz (höchstens 5 Sätze oder eine kurze Liste), einfach und ohne Fachwörter. Kein Gendern. Kein Markdown, keine Sternchen.
-Beziehe dich auf dieses Rezept:
-Name: ${r.n}
-Infos: ${r.m}
-Zutaten: ${r.z.join('; ')}
-Schritte: ${r.w.map((w,i)=>(i+1)+'. '+w).join(' ')}
-Regeln: Erfinde nichts. Wenn du unsicher bist, sag es. Bei Ofen, heißem Herd, heißem Zucker oder Messern: sag klar, dass ein Erwachsener helfen soll. Bei Allergien, Unverträglichkeiten oder Gesundheit: rate zur Vorsicht und dazu, die Eltern zu fragen. Bei Fragen, die nichts mit Backen oder diesem Rezept zu tun haben, sag freundlich, dass du hier nur beim Backen hilfst.`;
-document.addEventListener('submit',async e=>{
-  const box=e.target.closest('.ask');if(!box)return;e.preventDefault();
-  const inp=box.querySelector('input'),btn=box.querySelector('button'),q=inp.value.trim();
-  if(!q||!sample)return;
-  const id=box.dataset.ask,r=byId(id);if(!r)return;
-  const hist=(CHAT[id]??=[]);const turn={q,a:''};hist.push(turn);
-  const msgs=[];hist.forEach((m,i)=>{msgs.push({role:'user',content:i===0?SYS(r)+'\n\nFrage: '+m.q:m.q});if(m!==turn)msgs.push({role:'assistant',content:m.a||'-'})});
-  const paint=()=>document.querySelectorAll('.ask').forEach(b=>{if(b.dataset.ask===id)b.querySelector('.log').innerHTML=logHtml(id)});
-  inp.value='';btn.disabled=true;turn.a='Claude denkt nach …';paint();
-  try{
-    const res=await sample(msgs,{modelTier:'default',cache:false,onText:({text})=>{turn.a=text||'Claude denkt nach …';paint()}});
-    turn.a=(res.text||'').trim()||'Dazu habe ich gerade keine Antwort.';
-  }catch(err){
-    turn.a=err?.code==='rate_limited'?'Gerade zu viele Fragen. Versuch es in ein paar Minuten nochmal.':err?.code==='not_granted'?'Claude darf hier gerade nicht antworten. Erlaube den Zugriff beim nächsten Versuch.':'Das hat nicht geklappt. Bitte nochmal versuchen.';
-    if(err?.code==='not_granted'){hist.pop();}
-  }finally{btn.disabled=false;paint();snap()}
+/* Klicks: Rezept löschen, Kommentar posten/löschen */
+document.addEventListener('click',async e=>{
+  const del=e.target.closest('[data-del]');
+  if(del&&me){if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Wirklich löschen? Nochmal tippen';return}
+    const r=byId(del.dataset.del);if(!r||!r.dbid)return;del.disabled=true;try{await fs.doc('backt_rezepte/'+r.dbid).delete();if(r.fid)fs.doc('backt_fotos/'+r.fid).delete().catch(()=>{})}catch{del.textContent='Löschen ging nicht';del.disabled=false}return}
+  const dc=e.target.closest('[data-delc]');
+  if(dc&&me){if(dc.dataset.sure!=='1'){dc.dataset.sure='1';dc.textContent='Sicher?';return}
+    const id=dc.dataset.delc;let fid=null;Object.values(COMM).forEach(l=>l.forEach(c=>{if(c.id===id)fid=c.fid}));dc.disabled=true;
+    try{await fs.doc('backt_kommentare/'+id).delete();if(fid)fs.doc('backt_fotos/'+fid).delete().catch(()=>{})}catch{dc.textContent='Fehler';dc.disabled=false}return}
+  const post=e.target.closest('[data-post]');
+  if(post&&me){const b=post.closest('[data-comm]'),rid=b.dataset.comm,ta=b.querySelector('.cmf textarea'),ms=b.querySelector('.ms'),txt=ta.value.trim().slice(0,1000),foto=b._foto||null;
+    if(!txt&&!foto){ms.textContent='Schreib etwas oder wähle ein Foto.';return}
+    post.disabled=true;ms.textContent='Wird gepostet …';
+    try{const doc={rid,text:txt,uid:me.uid,name:me.name,t:TS()};if(foto)doc.fid=await saveFoto(foto);await fs.collection('backt_kommentare').add(doc);ta.value='';b._foto=null;b.querySelector('.thumbs').innerHTML='';ms.textContent='Gepostet'}
+    catch(err){ms.textContent='Posten ging nicht ('+(err.code||'Fehler')+').'}finally{post.disabled=false}}
 });
-function initLocal(){
-  document.querySelector('.addbar').hidden=true;
-  try{mine=JSON.parse(localStorage.getItem(LSK)||'{}')||{}}catch{mine={}}
-  assets={upload:b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok({id:fr.result});fr.onerror=no;fr.readAsDataURL(b)}),delete:async()=>{}};
+document.addEventListener('change',async e=>{const inp=e.target;if(inp.type!=='file')return;const b=inp.closest('[data-comm]');if(!b)return;const f=inp.files&&inp.files[0];inp.value='';if(!f)return;const ms=b.querySelector('.ms');ms.textContent='Foto wird vorbereitet …';
+  try{b._foto=await shrink(f);const th=b.querySelector('.thumbs');th.innerHTML='';const i=document.createElement('img');i.src=b._foto;i.alt='Vorschau';th.append(i);ms.textContent='Foto bereit. Jetzt auf „Posten“ tippen.'}catch{ms.textContent='Das Foto ging nicht. Versuch ein anderes Bild.'}});
+const ptimers={};
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('textarea[data-priv]')||!me)return;const rid=t.closest('[data-comm]').dataset.comm;clearTimeout(ptimers[rid]);ptimers[rid]=setTimeout(()=>{PRIV[rid]=t.value.slice(0,3000);fs.doc('backt_privat/'+me.uid).set({notes:PRIV},{merge:true}).catch(()=>{})},1200)});
+
+function initCommunity(){
   document.body.classList.add('mineon');
-  fetch('rezepte.json').then(r=>r.json()).then(a=>{extra=(Array.isArray(a)?a:[]).map(o=>clean(o||{},'u-'+o.id)).filter(Boolean).sort((x,y)=>x.n.localeCompare(y.n,'de'));renderBook();if(st.cur)show(st.cur,false)}).catch(()=>{renderBook()});
+  fetch('rezepte.json').then(r=>r.json()).then(a=>{extra=(Array.isArray(a)?a:[]).map(o=>clean(o||{},'u-'+o.id)).filter(Boolean).sort((x,y)=>x.n.localeCompare(y.n,'de'));rerender()}).catch(()=>{rerender()});
+  try{if(!window.firebase)throw 0;firebase.initializeApp(FBC);auth=firebase.auth();fs=firebase.firestore()}catch{note.textContent='Anmelden geht gerade nicht. Prüf die Internetverbindung.';return}
+  auth.onAuthStateChanged(u=>{if(!u){if(me)logout();return}if(registering||me)return;bootUser(u).catch(()=>{note.textContent='Laden fehlgeschlagen.'})});
 }
-function start(d){if(d&&d.lv){st={lv:d.lv,kat:KAT.includes(d.kat)?d.kat:'alle',sk:KAT.includes(d.sk)?d.sk:'alle',cur:typeof d.cur==='string'?d.cur:null,ticks:d.ticks||{}};setLv(st.lv)}chips($('kat'),'kat');renderBook();if(st.cur)show(st.cur,false);view();initLocal()}
+function start(d){if(d&&d.lv){st={lv:d.lv,kat:KAT.includes(d.kat)?d.kat:'alle',sk:KAT.includes(d.sk)?d.sk:'alle',cur:typeof d.cur==='string'?d.cur:null,ticks:d.ticks||{}};setLv(st.lv)}chips($('kat'),'kat');renderBook();if(st.cur)show(st.cur,false);view();initCommunity()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

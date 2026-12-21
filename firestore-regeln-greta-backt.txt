@@ -1,0 +1,46 @@
+    // ===== Greta backt! =====
+    // Rezepte von Mitgliedern: alle Mitglieder lesen, jeder legt eigene an,
+    // ändern/löschen nur der Ersteller oder Papa
+    match /backt_rezepte/{id} {
+      function rezeptOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['n','l','kat','m','z','w','nb','s','c','fid','uid','name','t'])
+          && d.uid == request.auth.uid
+          && d.n is string && d.n.size() > 0 && d.n.size() <= 80
+          && d.l in ['einfach','mittel','schwer']
+          && d.z is list && d.z.size() > 0 && d.z.size() <= 40
+          && d.w is list && d.w.size() > 0 && d.w.size() <= 30
+          && d.name is string && d.name.size() <= 24;
+      }
+      allow read: if member();
+      allow create: if member() && rezeptOk();
+      allow update: if member() && rezeptOk() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow delete: if member() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    // Kommentare „Gebacken!“: alle Mitglieder lesen, eigene posten und löschen
+    match /backt_kommentare/{id} {
+      allow read: if member();
+      allow create: if member()
+        && request.resource.data.keys().hasOnly(['rid','text','fid','uid','name','t'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.rid is string && request.resource.data.rid.size() <= 80
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24;
+      allow update: if false;
+      allow delete: if member() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    // Fotos (verkleinert, als Text gespeichert)
+    match /backt_fotos/{id} {
+      allow read: if member();
+      allow create: if member()
+        && request.resource.data.keys().hasOnly(['d','uid','t'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.d is string && request.resource.data.d.size() < 900000;
+      allow update: if false;
+      allow delete: if member() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    // Private Notizen: nur die eigene Person
+    match /backt_privat/{uid} {
+      allow read, write: if member() && request.auth.uid == uid;
+      allow delete: if isAdmin();
+    }

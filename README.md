@@ -6,13 +6,18 @@ Rezeptseite für Greta: Rezepte mit Fotos, Einkaufsliste zum Abhaken und Schritt
 
 - Zufallsrezept mit Filter nach Schwierigkeit (einfach, mittel, schwer) und Kategorie
 - Rezeptsammlung, sortiert nach Schwierigkeit, aufklappbar
-- „Mein Kuchen“: eigene Fotos und Notizen pro Rezept, gespeichert nur im Browser des jeweiligen Geräts
+- Anmeldung mit dem Konto von Gretas Update (gleiches Firebase-Projekt, gleicher Klassen-Code)
+- Angemeldete Mitglieder: eigene Rezepte eintragen, „Gebacken!“-Kommentare mit Fotos, private Notizen
 
 ## Aufbau
 
 - `index.html`: die ganze Seite. Die 15 Grundrezepte stehen direkt im Code.
 - `rezepte.json`: alle weiteren Rezepte.
 - `img/`: Fotos. Grundrezepte heißen `b0.jpg` bis `b14.jpg`, weitere Rezepte `u-<id>.jpg`.
+
+## Firebase
+
+Daten liegen im Firebase-Projekt `gretas-update` in den Sammlungen `backt_rezepte`, `backt_kommentare`, `backt_fotos` und `backt_privat`. Die nötigen Sicherheitsregeln stehen in `firestore-regeln-greta-backt.txt` und müssen in der Firebase-Konsole eingefügt werden.
 
 ## Neues Rezept eintragen
 
